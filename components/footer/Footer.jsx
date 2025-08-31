@@ -22,8 +22,8 @@ const Footer_01 = () => {
               <Image
                 src="/assets/img_placeholder/devibi-logo.png"
                 alt="Company logo"
-                width={120}
-                height={30}
+                width={150}
+                height={48}
                 className="h-auto w-[120px]"
                 priority
               />
