@@ -20,7 +20,7 @@ const Footer_01 = () => {
           <div className="flex flex-col gap-6">
             <Link href="/" className="inline-block" aria-label="Go to homepage">
               <Image
-                src="/assets/img_placeholder/th-1/logo.png"
+                src="/assets/img_placeholder/devibi-logo.png"
                 alt="Company logo"
                 width={120}
                 height={30}

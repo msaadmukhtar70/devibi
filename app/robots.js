@@ -16,6 +16,7 @@ export default function robots() {
           "/private/",
           "/login",
           "/signup",
+          "/team",
           "/reset-password",
           "/404",
           "/500",

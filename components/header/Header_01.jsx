@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '../navbar/Navbar';
-import LogoDark from '../logo/LogoDark';
+import Devibilogo from '../logo/DevibiLogo';
 
 const Header_01 = () => {
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -15,7 +15,7 @@ const Header_01 = () => {
       <div className='global-container'>
         <div className='flex items-center justify-between gap-x-8'>
           {/* Header Logo */}
-          <LogoDark />
+          <Devibilogo />
           {/* Header Logo */}
           {/* Header Navigation */}
           <Navbar mobileMenu={mobileMenu} setMobileMenu={setMobileMenu} />
