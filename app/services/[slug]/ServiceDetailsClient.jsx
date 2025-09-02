@@ -93,16 +93,33 @@ export default function ServiceDetailsClient({ slug, data }) {
   const benefits = data.benefits ?? [];
   const faqs = data.faqs ?? [];
 
-  // Deliverables: prefer flexible service-defined groups; else fall back to UX/UI/Handoff
-const deliverableGroups = Array.isArray(data.deliverables)
+// --- Shared/overrideable Deliverables image ---
+const DEFAULT_DELIVERABLES_IMG =
+  "/assets/services/deliverables/common-deliverables.webp"; // put this file under /public
+
+const deliverablesImage = data.deliverablesImage || DEFAULT_DELIVERABLES_IMG;
+const deliverablesAlt =
+  data.deliverablesAlt ||
+  "Preview of project deliverables (scope, specs, and handoff).";
+
+// --- Deliverables normalizer (array OR object OR groups) ---
+const groupsRaw = Array.isArray(data.deliverables)
   ? data.deliverables
-  : (
-      data.deliverablesGroups ?? [
-        { title: "UX", items: data.deliverables?.ux || [] },
-        { title: "UI", items: data.deliverables?.ui || [] },
-        { title: "Handoff", items: data.deliverables?.handoff || [], wide: true },
-      ]
-    ).filter((g) => g.items?.length);
+  : Array.isArray(data.deliverablesGroups)
+  ? data.deliverablesGroups
+  : [
+      { title: "UX", items: data.deliverables?.ux || [] },
+      { title: "UI", items: data.deliverables?.ui || [] },
+      { title: "Handoff", items: data.deliverables?.handoff || [], wide: true },
+    ];
+
+const deliverableGroups = groupsRaw
+  .map((g) => ({
+    title: g.title || "Untitled",
+    items: Array.isArray(g.items) ? g.items.filter(Boolean) : [],
+    wide: !!g.wide,
+  }))
+  .filter((g) => g.items.length);
 
   const timelineNote = data.timelineNote || null;
 
@@ -662,8 +679,8 @@ const deliverableGroups = Array.isArray(data.deliverables)
         >
           <div className="relative">
             <Image
-              src="/assets/img_placeholder/th-1/content-image-4.jpg"
-              alt="Deliverables preview"
+              src={deliverablesImage}
+              alt={deliverablesAlt}
               width={529}
               height={500}
               className="h-auto w-full object-cover"
