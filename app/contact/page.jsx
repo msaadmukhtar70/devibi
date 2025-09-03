@@ -400,10 +400,12 @@ function Contact() {
                           width={17}
                           height={17}
                         />
-                        Toronto, Canada
+                        Northern Ireland, United Kingdom
                       </div>
                       <address className="not-italic font-semibold">
-                        Line 1: House/Flat 208, Venue Street
+                        Devibi Ltd.<br />
+                        Craigavon, Northern Ireland,
+                        BT67 9AU
                       </address>
                     </div>
                   </div>
