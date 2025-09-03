@@ -106,15 +106,15 @@ function Contact() {
                       </li>
 
                       {/* Phone */}
-                      {/* <li className="flex flex-col gap-y-4 text-2xl font-bold">
+                      <li className="flex flex-col gap-y-4 text-2xl font-bold">
                         Phone
                         <Link
-                          href="tel:+0123456789"
+                          href="tel:+447513671716"
                           className="text-2xl font-normal leading-loose lg:text-3xl hover:text-colorOrangyRed transition-colors duration-200 ease-out motion-reduce:transition-none"
                         >
-                          +(012) 345 6789
+                          +44 751 3671716
                         </Link>
-                      </li> */}
+                      </li>
 
                       {/* Social */}
                       <li className="flex flex-col gap-y-4 text-2xl font-bold">
