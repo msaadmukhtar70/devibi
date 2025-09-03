@@ -351,7 +351,7 @@ const BTN_INVERT =
                     <ul className="lg:mt-12 font-dmSans text-xl leading-tight tracking-tighter text-black lg:text-[28px]">
                       {[
                         "Improve onboarding completion rates",
-                        "Shorten time-to-first-value (&apos;Aha!&apos; moment)",
+                        "Shorten time-to-first-value ('Aha!' moment)",
                         "Reduce customer support load",
                       ].map((li) => (
                         <li key={li} className="mb-5 flex items-start gap-x-3">
