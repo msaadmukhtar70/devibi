@@ -1001,7 +1001,7 @@ const BTN_INVERT =
               hello@devibi.com
             </a>
 
-            <a
+            {/* <a
               href="tel:+0123456789"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white/90 hover:border-white/20"
             >
@@ -1009,7 +1009,7 @@ const BTN_INVERT =
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.86.33 1.7.62 2.5a2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.67-1.23a2 2 0 0 1 2.11-.45c.8.29 1.64.5 2.5.62A2 2 0 0 1 22 16.92z" />
               </svg>
               +(012) 345 6789
-            </a>
+            </a> */}
 
             <a
               href="https://www.devibi.com"

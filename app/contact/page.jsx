@@ -106,7 +106,7 @@ function Contact() {
                       </li>
 
                       {/* Phone */}
-                      <li className="flex flex-col gap-y-4 text-2xl font-bold">
+                      {/* <li className="flex flex-col gap-y-4 text-2xl font-bold">
                         Phone
                         <Link
                           href="tel:+0123456789"
@@ -114,7 +114,7 @@ function Contact() {
                         >
                           +(012) 345 6789
                         </Link>
-                      </li>
+                      </li> */}
 
                       {/* Social */}
                       <li className="flex flex-col gap-y-4 text-2xl font-bold">
