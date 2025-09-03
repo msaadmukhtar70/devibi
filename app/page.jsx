@@ -273,8 +273,7 @@ const BTN_INVERT =
                     <h3
                       className="text-5xl text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
                     >
-                      100
-                      %
+                      100%
                     </h3>
                     <span className="block text-lg font-normal text-white lg:text-[21px]">
                       Weekly demo success rate
