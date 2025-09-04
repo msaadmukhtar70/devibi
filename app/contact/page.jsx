@@ -199,7 +199,7 @@ function Contact() {
                           <li>
                             <Link
                               rel="noopener noreferrer"
-                              href="http://www.instagram.com"
+                              href="https://www.instagram.com"
                               aria-label="Instagram"
                               className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed transition-colors duration-200 ease-out motion-reduce:transition-none"
                             >

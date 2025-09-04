@@ -27,7 +27,7 @@ export default function VideoLightbox() {
           </div>
         </button>
       </div>
-      <FsLightbox toggler={open} sources={["https://www.youtube.com/watch?v=3nQNiWdeH2Q"]} />
+      <FsLightbox toggler={open} sources={["https://www.youtube-nocookie.com/watch?v=3nQNiWdeH2Q"]} />
     </>
   );
 }

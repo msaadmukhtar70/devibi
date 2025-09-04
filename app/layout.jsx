@@ -8,7 +8,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import ClientLayout from './ClientLayout';
 import JsonLd from "@/components/seo/JsonLd";
 import { orgLD, websiteLD } from "@/lib/jsonld";
-import Script from "next/script"; // ⬅️ added
+import Script from "next/script";
+import { headers } from 'next/headers';
 
 const DMSans = localFont({
   src: '../fonts/DMSans-Bold.woff2',
@@ -42,6 +43,7 @@ export const dynamic = "force-static";
 export const revalidate = 86400;
 
 export default function RootLayout({ children }) {
+  const nonce = headers().get('x-nonce') || "";
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-ETPL6R1G59";         // ⬅️ fallback-safe
   const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "t4aeuudwit";  // ⬅️ fallback-safe
 
@@ -55,8 +57,9 @@ export default function RootLayout({ children }) {
           id="ga4-src"
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          nonce={nonce}
         />
-        <Script id="ga4-init" strategy="afterInteractive">{`
+        <Script id="ga4-init" strategy="afterInteractive" nonce={nonce}>{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           // Disable auto page_view so we control SPA navigations
@@ -98,7 +101,7 @@ export default function RootLayout({ children }) {
         `}</Script>
 
         {/* Microsoft Clarity */}
-        <Script id="clarity-init" strategy="afterInteractive">{`
+        <Script id="clarity-init" strategy="afterInteractive" nonce={nonce}>{`
           (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -109,9 +112,9 @@ export default function RootLayout({ children }) {
         <ClientLayout>
           {children}
         </ClientLayout>
-        <SpeedInsights />
-        <JsonLd id="ld-org" data={orgLD} />
-        <JsonLd id="ld-website" data={websiteLD} />
+        <SpeedInsights nonce={nonce} />
+        <JsonLd id="ld-org" data={orgLD} nonce={nonce} />
+        <JsonLd id="ld-website" data={websiteLD} nonce={nonce} />
       </body>
     </html>
   );
