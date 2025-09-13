@@ -46,6 +46,7 @@ export default function RootLayout({ children }) {
   const nonce = headers().get('x-nonce') || "";
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-ETPL6R1G59";         // ⬅️ fallback-safe
   const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "t4aeuudwit";  // ⬅️ fallback-safe
+  const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/devibi/30min?primary_color=1a1a1a";
 
   return (
     <html lang='en'>
@@ -107,6 +108,52 @@ export default function RootLayout({ children }) {
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           })(window, document, "clarity", "script", "${CLARITY_ID}");
+        `}</Script>
+
+        {/* Calendly (on-demand loader + global helper) */}
+        <Script id="calendly-init" strategy="afterInteractive" nonce={nonce}>{`
+          (function(){
+            var DEFAULT_URL = ${JSON.stringify(CALENDLY_URL)};
+            var calendlyLoaded = false, loading = false;
+
+            function injectCalendlyAssets(cb){
+              if (calendlyLoaded) return cb && cb();
+              if (loading) { setTimeout(function(){ injectCalendlyAssets(cb); }, 50); return; }
+              loading = true;
+
+              // CSS
+              var link = document.createElement('link');
+              link.rel = 'stylesheet';
+              link.href = 'https://assets.calendly.com/assets/external/widget.css';
+              document.head.appendChild(link);
+
+              // JS
+              var s = document.createElement('script');
+              s.src = 'https://assets.calendly.com/assets/external/widget.js';
+              s.async = true;
+              s.onload = function(){ calendlyLoaded = true; loading = false; cb && cb(); };
+              s.onerror = function(){ loading = false; };
+              document.body.appendChild(s);
+            }
+
+            window.openCalendly = function(url){
+              var finalUrl = url || DEFAULT_URL;
+              injectCalendlyAssets(function(){
+                try { window.Calendly.initPopupWidget({ url: finalUrl }); }
+                catch(e){ window.open(finalUrl, '_blank', 'noopener,noreferrer'); }
+              });
+              return false;
+            };
+
+            // Delegate click to any element with [data-calendly] or .js-calendly
+            document.addEventListener('click', function(e){
+              var el = e.target && e.target.closest && e.target.closest('[data-calendly], .js-calendly');
+              if (!el) return;
+              e.preventDefault();
+              var url = el.getAttribute('data-calendly-url') || DEFAULT_URL;
+              window.openCalendly(url);
+            }, { capture: true });
+          })();
         `}</Script>
 
         <ClientLayout>

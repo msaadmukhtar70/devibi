@@ -202,18 +202,16 @@ function About() {
 
                     <div className="flex flex-wrap items-center gap-4">
                       <Link
-                        href="/contact"
-                        className="button rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-colorOrangyRed"
+                        href="https://calendly.com/devibi/30min?primary_color=1a1a1a"
+                        data-calendly
+                        data-calendly-url="https://calendly.com/devibi/30min?primary_color=fe330a"
+                        className="button rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
                       >
-                        Book a Free Call
+                        Book a 30-min Backlog Tear-Down
                       </Link>
-                      <Link href="/portfolio" className="group inline-flex items-center gap-2 font-semibold">
-                        <span className="rounded-full px-3 py-2 ring-1 ring-black/10 transition-colors duration-300 group-hover:bg-colorOrangyRed/10">
+                      <Link href="/portfolio" className="button rounded-[50px] border-2 border-black bg-transparent py-4 text-black after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white">
+           
                           See our work
-                        </span>
-                        <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
-                          <path d="M5 12h12m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
                       </Link>
                     </div>
                   </div>
@@ -436,118 +434,163 @@ function About() {
 
         {/*...::: Contact Band :::...*/}
         <section id="contact-cta">
-          <div className="relative bg-black pb-28 pt-20 xl:pb-[200px] xl:pt-[130px]">
-            {/* subtle backdrop glow */}
-            <div className="pointer-events-none absolute inset-0 -z-[1] bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:18px_18px]" />
-            <div className="global-container">
-              <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,_1.15fr)_1fr]">
+  <div className="relative bg-black pb-28 pt-20 xl:pb-[200px] xl:pt-[130px]">
+    {/* subtle backdrop glow */}
+    <div className="pointer-events-none absolute inset-0 -z-[1] bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:18px_18px]" />
+    <div className="global-container">
+      <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,_1.15fr)_1fr]">
 
-                {/* Left — copy / CTA */}
-                <div
-                  className="jos order-1"
-                  data-jos_animation="fade-right"
-                  data-jos_once="true"
-                  data-jos_duration="700"
-                >
-                  {/* Eyebrow + Headline */}
-                  <div className="mb-6 space-y-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
-                      <span className="h-2 w-2 rounded-full bg-colorOrangyRed" />
-                      Let’s Talk
-                    </span>
-                    <h2 className={`${H2} text-white`}>
-                      Ship your next release with confidence
-                    </h2>
-                  </div>
+        {/* Left — copy / CTA */}
+        <div
+          className="jos order-1"
+          data-jos_animation="fade-right"
+          data-jos_once="true"
+          data-jos_duration="700"
+        >
+          {/* Eyebrow + Headline */}
+          <div className="mb-6 space-y-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+              <span className="h-2 w-2 rounded-full bg-colorOrangyRed" />
+              Let&apos;s talk
+            </span>
+            <h2 className={`${H2} text-white`}>
+              Ready to Build a Product Your Customers Love?
+            </h2>
+          </div>
 
-                  {/* Lead */}
-                  <p className={`${LEAD} text-white/90 max-w-2xl`}>
-                    Send your goals and constraints. We’ll reply within 24–48 hours with a
-                    scoped plan, risks, and a price band. If it’s a fit, we start with a
-                    short discovery and a week-one demo plan.
-                  </p>
+          {/* Lead */}
+          <p className={`${LEAD} text-white/90 max-w-2xl`}>
+            Send your goals and constraints. We&apos;ll reply within 24–48 hours with a
+            scoped plan, risks, and a price band. If it’s a fit, we start with a
+            short discovery and a week-one demo plan.
+          </p>
 
-                  {/* Proof chips */}
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {["NDA-friendly", "AA accessible", "Weekly demos", "Fixed scope or retainer"].map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/80"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+          {/* Proof chips */}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["NDA-friendly", "AA accessible", "Weekly demos", "Fixed scope or retainer"].map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/80"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
 
-                  {/* Value bullets */}
-                  <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {[
-                      "Clear acceptance criteria for every story",
-                      "Design tokens, specs, and state coverage",
-                      "Telemetry, QA support, and rollout plan",
-                      "Transparent cadence in your tools",
-                    ].map((d) => (
-                      <li key={d} className="relative pl-8 text-white/90">
-                        <span className="absolute left-0 top-[2px] inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
-                          <svg
-                            viewBox="0 0 24 24"
-                            className="h-3.5 w-3.5 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                          >
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                        </span>
-                        <span className={BODY}>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
+          {/* Value bullets */}
+          <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[
+              "Clear acceptance criteria for every story",
+              "Design tokens, specs, and state coverage",
+              "Telemetry, QA support, and rollout plan",
+              "Transparent cadence in your tools",
+            ].map((d) => (
+              <li key={d} className="relative pl-8 text-white/90">
+                <span className="absolute left-0 top-[2px] inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-3.5 w-3.5 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span className={BODY}>{d}</span>
+              </li>
+            ))}
+          </ul>
 
-                  {/* CTA row */}
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <Link href="/contact" className={BTN_INVERT}>
-                      Book a Free Call
-                    </Link>
-                    <p className="ml-0 sm:ml-3 text-sm text-white/60">
-                      A 30-minute backlog tear-down to scope your MVP.
-                    </p>
-                  </div>
-                </div>
+          {/* CTA row */}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+             <Link
+  href="https://calendly.com/devibi/30min?primary_color=1a1a1a"
+  data-calendly
+  data-calendly-url="https://calendly.com/devibi/30min?primary_color=fe330a"
+  className={BTN_INVERT}
+>
+  Book a 30-min Backlog Tear-Down
+</Link>
+            <span className="ml-0 sm:ml-3 text-sm text-white/60">
+              We reply in 24–48h.
+            </span>
+          </div>
 
-                {/* Right — image */}
-                <div
-                  className="jos order-2 overflow-hidden rounded-[22px] ring-1 ring-white/10"
-                  data-jos_animation="fade-left"
-                  data-jos_once="true"
-                  data-jos_duration="700"
-                >
-                  <div className="relative">
-                    <Image
-                      src="/assets/img_placeholder/th-1/about-contact-img.jpg"
-                      alt="The Devibi expert B2B SaaS team collaborating on a project."
-                      width={720}
-                      height={560}
-                      className="h-auto w-full object-cover"
-                      priority
-                    />
-                    {/* corner badge */}
-                    <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold ring-1 ring-black/10">
-                      Week-one demo plan
-                    </div>
-                    <div className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/80 px-3 py-1 text-xs font-semibold text-white ring-1 ring-black/40">
-                      Average 8–12 weeks to MVP
-                    </div>
-                  </div>
-                </div>
+          {/* Contact chips */}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="mailto:hello@devibi.com"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white/90 hover:border-white/20"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 4h16v16H4z" />
+                <path d="m22 6-10 7L2 6" />
+              </svg>
+              hello@devibi.com
+            </a>
 
-              </div>
+            {/* <a
+              href="tel:+0123456789"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white/90 hover:border-white/20"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.86.33 1.7.62 2.5a2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.67-1.23a2 2 0 0 1 2.11-.45c.8.29 1.64.5 2.5.62A2 2 0 0 1 22 16.92z" />
+              </svg>
+              +(012) 345 6789
+            </a> */}
+
+            <a
+              href="https://www.devibi.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white/90 hover:border-white/20"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M14 3h7v7" />
+                <path d="M10 14 21 3" />
+                <path d="M21 14v7h-7" />
+                <path d="M3 10V3h7" />
+                <path d="M3 21h7v-7" />
+              </svg>
+              devibi.com
+            </a>
+          </div>
+        </div>
+
+        {/* Right — image */}
+        <div
+          className="jos order-2 overflow-hidden rounded-[22px] ring-1 ring-white/10"
+          data-jos_animation="fade-left"
+          data-jos_once="true"
+          data-jos_duration="700"
+        >
+          <div className="relative">
+            <Image
+              src="/assets/img_placeholder/th-1/about-contact-img.jpg"
+              alt="Team collaboration — weekly demos and clear handoff"
+              width={720}
+              height={560}
+              className="h-auto w-full object-cover"
+              priority
+            />
+            {/* corner badge */}
+            <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold ring-1 ring-black/10">
+              Week-one demo plan
+            </div>
+            <div className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/80 px-3 py-1 text-xs font-semibold text-white ring-1 ring-black/40">
+              Average 8–12 weeks to MVP
             </div>
           </div>
-        </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
  <JsonLd id="ld-about" data={web} />
       <JsonLd id="ld-breadcrumb-about" data={crumbs} />
       </main>

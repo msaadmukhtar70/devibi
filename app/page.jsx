@@ -65,11 +65,13 @@ const BTN_INVERT =
                   data-jos_animation="fade"
                 >
                   <Link
-                    href="/contact"
-                    className="button rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
-                  >
-                    Book a 30-min Backlog Tear-Down
-                  </Link>
+  href="https://calendly.com/devibi/30min?primary_color=1a1a1a"
+  data-calendly
+  data-calendly-url="https://calendly.com/devibi/30min?primary_color=fe330a"
+  className="button rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
+>
+  Book a 30-min Backlog Tear-Down
+</Link>
                   <Link
                     href="/portfolio"
                     className="button rounded-[50px] border-2 border-black bg-transparent py-4 text-black after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
@@ -855,12 +857,14 @@ const BTN_INVERT =
               className="jos mt-12 flex items-center justify-center gap-3"
               data-jos_animation="fade"
             >
-              <Link
-                href="/contact"
-                className="button rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
-              >
-                Book a 30-min Backlog Tear-Down
-              </Link>
+             <Link
+  href="https://calendly.com/devibi/30min?primary_color=1a1a1a"
+  data-calendly
+  data-calendly-url="https://calendly.com/devibi/30min?primary_color=fe330a"
+  className="button rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
+>
+  Book a 30-min Backlog Tear-Down
+</Link>
             </div>
           </div>
         </section>
@@ -979,9 +983,14 @@ const BTN_INVERT =
 
           {/* CTA row */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link href="/contact" className={BTN_INVERT}>
-              Book a 30-min Backlog Tear-Down
-            </Link>
+             <Link
+  href="https://calendly.com/devibi/30min?primary_color=1a1a1a"
+  data-calendly
+  data-calendly-url="https://calendly.com/devibi/30min?primary_color=fe330a"
+  className={BTN_INVERT}
+>
+  Book a 30-min Backlog Tear-Down
+</Link>
             <span className="ml-0 sm:ml-3 text-sm text-white/60">
               We reply in 24–48h.
             </span>
