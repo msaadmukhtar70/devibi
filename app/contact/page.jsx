@@ -1,14 +1,6 @@
-// Force SSG + ISR (daily) and block SSR
-export const revalidate = 86400;
-export const dynamic = 'error';
+'use client';
 
-// SEO Optimized Metadata
-export const metadata = {
-  title: 'Contact Us | Get a B2B SaaS Scope & Proposal in 48 Hours',
-  description: 'Contact the Devibi team to de-risk your B2B SaaS idea. We\'ll send a scoped plan, timeline, and price band within 48 hours. Let\'s build.',
-  alternates: { canonical: '/contact' },
-};
-
+import { useState } from 'react';
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
 import Image from "next/image";
@@ -17,6 +9,36 @@ import JsonLd from "@/components/seo/JsonLd";
 import { webPageLD, breadcrumbLD } from "@/lib/jsonld";
 
 function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    const formData = new FormData(e.target);
+    
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: formData,
+      });
+      
+      if (response.ok) {
+        setIsSubmitted(true);
+        e.target.reset();
+      } else {
+        setSubmitError('Failed to send message. Please try again.');
+      }
+    } catch (error) {
+      setSubmitError('Network error. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const web = webPageLD({
     canonical: "/contact",
     title: "Contact | Devibi",
@@ -101,7 +123,7 @@ function Contact() {
                           href="mailto:hello@devibi.com"
                           className="text-2xl font-normal leading-loose lg:text-3xl hover:text-colorOrangyRed transition-colors duration-200 ease-out motion-reduce:transition-none"
                         >
-                          hello@devibi.com
+                            hello@devibi.com
                         </Link>
                       </li>
 
@@ -228,13 +250,54 @@ function Contact() {
 
                 {/* Contact Right Block */}
                 <div className="order-1 block rounded-lg bg-white px-[30px] py-[50px] shadow-[0_4px_60px_0_rgba(0,0,0,0.1)] md:order-2">
+                  {/* Success Message */}
+                  {isSubmitted && (
+                    <div className="mb-6 rounded-lg bg-green-50 border border-green-200 p-4">
+                      <div className="flex items-center">
+                        <div className="flex-shrink-0">
+                          <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                          </svg>
+                        </div>
+                        <div className="ml-3">
+                          <h3 className="text-sm font-medium text-green-800">Message sent successfully!</h3>
+                          <p className="mt-1 text-sm text-green-700">We&apos;ll get back to you within 24-48 hours with a scoped plan and timeline.</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Error Message */}
+                  {submitError && (
+                    <div className="mb-6 rounded-lg bg-red-50 border border-red-200 p-4">
+                      <div className="flex items-center">
+                        <div className="flex-shrink-0">
+                          <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                          </svg>
+                        </div>
+                        <div className="ml-3">
+                          <h3 className="text-sm font-medium text-red-800">Error sending message</h3>
+                          <p className="mt-1 text-sm text-red-700">{submitError}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Contact Form */}
                   <form
-                    action="https://formspree.io/f/mlqvzkyx"
-                    method="post"
-                    encType="multipart/form-data"
+                    onSubmit={handleSubmit}
                     className="flex flex-col gap-y-5"
                   >
+                    {/* Honeypot field for spam protection */}
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex="-1"
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     {/* Form Group */}
                     <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
                       {/* Name */}
@@ -334,9 +397,10 @@ function Contact() {
                     <div>
                       <button
                         type="submit"
-                        className="button mt-5 rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
+                        disabled={isSubmitting}
+                        className="button mt-5 rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
                       >
-                        Send Scope Request
+                        {isSubmitting ? 'Sending...' : 'Send Scope Request'}
                       </button>
                     </div>
                     {/* Form Group */}
