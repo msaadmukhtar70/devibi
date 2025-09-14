@@ -32,7 +32,7 @@ export async function POST(req) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
     await resend.emails.send({
-      from: "Devibi Contact Form <no-reply@devibi.com>",
+      from: "Devibi Contact Form <site-contactform-submission@devibi.com>",
       to: "hello@devibi.com",
       reply_to: email,
       subject: subj,
