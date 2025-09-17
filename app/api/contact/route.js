@@ -6,6 +6,11 @@ import {
   contactSubmissionHtml,
   contactSubmissionText,
 } from "@/lib/email/contactSubmission";
+import {
+  receiptSubject,
+  contactReceiptHtml,
+  contactReceiptText,
+} from "@/lib/email/contactReceipt"; // ⬅️ NEW
 
 export async function POST(req) {
   try {
@@ -31,6 +36,8 @@ export async function POST(req) {
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
+
+    // 1) send to you
     await resend.emails.send({
       from: "Devibi Contact Form <site-contactform-submission@devibi.com>",
       to: "hello@devibi.com",
@@ -38,6 +45,16 @@ export async function POST(req) {
       subject: subj,
       html,
       text,
+    });
+
+    // 2) confirmation to the submitter
+    await resend.emails.send({
+      from: "Devibi <no-reply@devibi.com>",
+      to: email,
+      reply_to: "hello@devibi.com",
+      subject: receiptSubject(name),
+      html: contactReceiptHtml({ name, message }),
+      text: contactReceiptText({ name, message }),
     });
 
     return NextResponse.json({ ok: true }, { status: 200 });
