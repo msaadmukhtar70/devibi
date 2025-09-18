@@ -82,7 +82,7 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
               <li className="sub-menu--item"><Link href="/services/mvp-sprint">MVP Sprint</Link></li>
               <li className="sub-menu--item"><Link href="/services/practical-ai">Practical AI</Link></li>
               <li className="sub-menu--item"><Link href="/services/activation-lift">Activation Lift</Link></li>
-              <li className="sub-menu--item"><Link href="/services/mobile-app-design">Mobile App Design</Link></li>
+              <li className="sub-menu--item"><Link href="/services/mobile-app-development">Mobile App Development</Link></li>
               <li className="sub-menu--item"><Link href="/services/web-development">Web Development</Link></li>
             </ul>
           </li>
