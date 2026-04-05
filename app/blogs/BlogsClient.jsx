@@ -11,11 +11,7 @@ function formatDate(d) {
   });
 }
 
-function toParam(str = "") {
-  return encodeURIComponent(str);
-}
-
-export default function BlogsClient({ initialPosts, allBlogs }) {
+export default function BlogsClient({ allBlogs }) {
   const searchParams = useSearchParams();
   
   const q = (searchParams?.get('q') || "").toString().trim().toLowerCase();
@@ -96,10 +92,10 @@ export default function BlogsClient({ initialPosts, allBlogs }) {
               <ul className="flex flex-wrap items-center gap-6">
                 <li className="relative font-semibold after:absolute after:left-full after:top-1/2 after:h-[7px] after:w-[7px] after:-translate-y-1/2 after:translate-x-2 after:rounded-full after:bg-colorCodGray last:after:hidden">
                   <Link
-                    href={`/blogs?category=${toParam(p.category)}`}
+                    href={`/blogs/category/${p.category}`}
                     className="hover:text-colorOrangyRed"
                   >
-                    {p.category}
+                    {p.categoryLabel || p.category}
                   </Link>
                 </li>
                 <li className="relative font-semibold after:absolute after:left-full after:top-1/2 after:h-[7px] after:w-[7px] after:-translate-y-1/2 after:translate-x-2 after:rounded-full after:bg-colorCodGray last:after:hidden">

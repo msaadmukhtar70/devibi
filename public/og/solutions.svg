@@ -1,0 +1,22 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#EFEAE3"/>
+  <rect x="56" y="56" width="1088" height="518" rx="32" fill="#191919"/>
+  <circle cx="1032" cy="140" r="108" fill="#FE330A" opacity="0.18"/>
+  <circle cx="168" cy="502" r="92" fill="#FE330A" opacity="0.14"/>
+  <rect x="104" y="110" width="140" height="10" rx="5" fill="#FE330A"/>
+  <text x="104" y="218" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="62" font-weight="700">
+    Software Solutions
+  </text>
+  <text x="104" y="288" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="62" font-weight="700">
+    for UK Businesses
+  </text>
+  <text x="104" y="374" fill="#EFEAE3" font-family="Arial, sans-serif" font-size="28" font-weight="400">
+    AI-powered software for SaaS founders, law firms,
+  </text>
+  <text x="104" y="414" fill="#EFEAE3" font-family="Arial, sans-serif" font-size="28" font-weight="400">
+    estate agents, and accounting firms.
+  </text>
+  <text x="104" y="514" fill="#FE330A" font-family="Arial, sans-serif" font-size="24" font-weight="700">
+    devibi.com/solutions
+  </text>
+</svg>

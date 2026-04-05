@@ -9,8 +9,23 @@ export const metadata = {
   alternates: { canonical: '/pricing' },
 };
 
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbLD, faqLD } from "@/lib/jsonld";
+import { PRICING_FAQS } from "@/lib/page-faqs";
 import PricingClient from './PricingClient';
 
 export default function PricingPage() {
-  return <PricingClient />;
+  const crumbs = breadcrumbLD([
+    { name: "Home", item: "/" },
+    { name: "Pricing", item: "/pricing" },
+  ]);
+  const faq = faqLD(PRICING_FAQS);
+
+  return (
+    <>
+      <PricingClient />
+      <JsonLd id="ld-breadcrumb-pricing" data={crumbs} />
+      <JsonLd id="ld-faq-pricing" data={faq} />
+    </>
+  );
 }

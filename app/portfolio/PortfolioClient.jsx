@@ -2,23 +2,29 @@
 
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
+import Breadcrumb from "@/components/Breadcrumb";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import CaseStudyCard from "@/components/portfolio/CaseStudyCard";
 import JsonLd from "@/components/JsonLd";
 
 export default function PortfolioClient({ cases }) {
-  // ---------------- Typography tokens ----------------
+  const H1 =
+    "font-raleway text-[40px] font-bold leading-tight sm:text-[48px] lg:text-[56px] xl:text-[64px]";
   const H2 =
-    "font-raleway text-[32px] leading-[1.06] sm:text-[40px] lg:text-[56px] xl:text-[64px]";
-  const LEAD = "text-lg leading-[1.55] lg:text-[21px]";
-  const MICRO = "text-sm uppercase tracking-[0.12em] text-black/60";
+    "font-raleway text-[32px] font-bold leading-tight sm:text-[40px] lg:text-[48px]";
+  const LEAD = "font-dmSans text-[18px] leading-[1.7] text-colorCodGray";
+  const BODY = "font-dmSans text-[16px] leading-[1.7] text-colorCodGray";
+  const LABEL =
+    "font-dmSans text-[13px] font-semibold uppercase tracking-[0.12em] text-colorCodGray/70";
 
-  // ---------------- Buttons ----------------
-  const BTN_SECONDARY =
-    "inline-flex items-center gap-3 rounded-full ring-1 ring-black/15 bg-white px-5 py-3 text-sm font-semibold text-black shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-all hover:ring-black/25 hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)]";
+  const PRIMARY_BUTTON =
+    "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-black px-8 py-4 font-dmSans text-[16px] text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white";
+  const SECONDARY_BUTTON =
+    "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-transparent px-8 py-4 font-dmSans text-[16px] text-black after:bg-black hover:text-white";
+  const SHOW_MORE_BUTTON =
+    "button inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/80 px-5 py-3 font-dmSans text-[14px] font-semibold text-black shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-all hover:border-black/20 hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)]";
 
-  // ---------------- Tabs ----------------
   const TABS = useMemo(
     () => [
       { key: "all", label: "All" },
@@ -31,16 +37,64 @@ export default function PortfolioClient({ cases }) {
     []
   );
 
+  const inferCategories = (c) => {
+    const haystack = [
+      c.title,
+      c.tagline,
+      c.summary,
+      c.overview,
+      c.industry,
+      ...(c.services || []),
+      ...(c.tech || []),
+      ...(c.tags || []),
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    const derived = new Set(Array.isArray(c.cats) ? c.cats : []);
+
+    if (
+      /\b(web|website|portal|dashboard|frontend|vue|react|inertia)\b/.test(haystack)
+    ) {
+      derived.add("web");
+    }
+
+    if (
+      /\b(app|mobile|ios|android)\b/.test(haystack)
+    ) {
+      derived.add("app");
+    }
+
+    if (
+      /\b(ai|ml|machine learning|predictive|analytics|intelligence)\b/.test(haystack)
+    ) {
+      derived.add("ai");
+    }
+
+    if (
+      /\b(platform|saas|multi-tenant|enterprise platform)\b/.test(haystack)
+    ) {
+      derived.add("platform");
+    }
+
+    if (
+      /\b(brand|branding|identity)\b/.test(haystack)
+    ) {
+      derived.add("branding");
+    }
+
+    return [...derived];
+  };
+
   const [activeTab, setActiveTab] = useState("all");
   const [visibleCount, setVisibleCount] = useState(6);
 
-  // Guard against missing fields
   const safeCases = useMemo(
     () =>
       (cases || []).map((c) => ({
         ...c,
-        cats: Array.isArray(c.cats) ? c.cats : [],
-        // For JSON-LD & links
+        cats: inferCategories(c),
         _href: c.href || (c.slug ? `/portfolio/${c.slug}` : "#"),
         _img: c.img || c.heroImage || "",
         _title: c.title || "Case study",
@@ -48,7 +102,6 @@ export default function PortfolioClient({ cases }) {
     [cases]
   );
 
-  // Counts per tab
   const counts = useMemo(() => {
     const base = { all: safeCases.length };
     for (const t of TABS.filter((t) => t.key !== "all")) base[t.key] = 0;
@@ -58,17 +111,33 @@ export default function PortfolioClient({ cases }) {
     return base;
   }, [TABS, safeCases]);
 
-  // Filtered list
+  const visibleTabs = useMemo(
+    () => TABS.filter((tab) => tab.key === "all" || (counts[tab.key] ?? 0) > 0),
+    [TABS, counts]
+  );
+
   const filtered = useMemo(() => {
     if (activeTab === "all") return safeCases;
     return safeCases.filter((c) => c.cats.includes(activeTab));
   }, [activeTab, safeCases]);
 
+  const portfolioStats = useMemo(() => {
+    const aiCases = safeCases.filter((c) => c.cats.includes("ai")).length;
+    const industries = new Set(
+      safeCases.map((c) => c.industry).filter(Boolean)
+    ).size;
+    return {
+      total: safeCases.length,
+      aiCases,
+      industries,
+    };
+  }, [safeCases]);
+
   useEffect(() => setVisibleCount(6), [activeTab]);
 
   const remaining = Math.max(filtered.length - visibleCount, 0);
+  const tabPanelId = "portfolio-cards";
 
-  // JSON-LD (uses computed href/img and skips empties)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -85,58 +154,131 @@ export default function PortfolioClient({ cases }) {
     })),
   };
 
-  const tabPanelId = "portfolio-cards";
-
   return (
     <>
       <Header_01 />
-      <main className="main-wrapper relative overflow-hidden">
+      <main className="main-wrapper relative overflow-hidden bg-colorLinenRuffle">
         <JsonLd data={jsonLd} />
-        {/* dotted background motif */}
-        <div className="pointer-events-none absolute inset-0 -z-[1] bg-[radial-gradient(rgba(0,0,0,0.06)_1px,transparent_1px)] [background-size:18px_18px]" />
 
-        {/* Breadcrumb */}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                <h1 className="breadcrumb-title">Our Portfolio</h1>
-                <ul className="breadcrumb-nav">
-                  <li>
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li>Our Portfolio</li>
+        <Breadcrumb
+          title="Our Portfolio"
+          titleClassName={H1}
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Portfolio" },
+          ]}
+        />
+
+        <section className="relative overflow-hidden pb-20 pt-6 lg:pb-24">
+          <div className="liquid-orb liquid-orb-orange right-[-60px] top-10 h-[260px] w-[260px] lg:h-[340px] lg:w-[340px]" />
+          <div className="liquid-orb liquid-orb-orange left-[-40px] bottom-8 h-[180px] w-[180px] lg:h-[220px] lg:w-[220px]" />
+
+          <div className="global-container px-4">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] xl:gap-12">
+              <div className="relative z-[1]">
+                <p className={LABEL}>Portfolio</p>
+                <h1 className={`${H1} mt-4 max-w-[11ch] text-black`}>
+                  Proof, not promises.
+                </h1>
+                <p className={`${LEAD} mt-6 max-w-3xl text-black/80`}>
+                  Browse our work to see how we help B2B SaaS founders launch and scale.
+                  Each case study shows the outcome, the delivery shape, and the stack behind the build.
+                </p>
+
+                <div className="mt-10 flex flex-wrap gap-4">
+                  <Link href="/contact" className={PRIMARY_BUTTON}>
+                    Start a Project
+                  </Link>
+                  <Link href="/pricing" className={SECONDARY_BUTTON}>
+                    See Pricing
+                  </Link>
+                </div>
+
+                <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {[
+                    `✓ ${portfolioStats.total} case studies`,
+                    `✓ ${portfolioStats.industries} industries served`,
+                    `✓ ${portfolioStats.aiCases} AI-led projects`,
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="liquid-glass rounded-[22px] px-5 py-4 font-dmSans text-[15px] leading-[1.7] text-black"
+                    >
+                      {item}
+                    </li>
+                  ))}
                 </ul>
+              </div>
+
+              <div className="liquid-glass rounded-[32px] p-5 lg:p-6">
+                <div className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,rgba(255,255,255,0.92),rgba(255,246,242,0.88))] p-6 ring-1 ring-black/10 lg:p-8">
+                  <div className="absolute right-6 top-6 h-24 w-24 rounded-full bg-colorOrangyRed/10 blur-2xl" />
+                  <div className="rounded-full bg-white/80 px-4 py-2 font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/70 backdrop-blur-sm">
+                    What you’ll see
+                  </div>
+
+                  <div className="mt-8 space-y-5">
+                    <div className="rounded-[20px] bg-white/80 p-5 ring-1 ring-black/10">
+                      <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/55">
+                        Case study format
+                      </p>
+                      <p className="mt-2 font-raleway text-[28px] font-bold leading-tight text-black">
+                        Outcomes, timelines and stack
+                      </p>
+                      <p className="mt-3 font-dmSans text-[15px] leading-[1.7] text-black/75">
+                        Enough detail to understand how the project was shaped and what it delivered.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="rounded-[20px] bg-white/70 p-5 ring-1 ring-black/10">
+                        <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/55">
+                          Focus
+                        </p>
+                        <p className="mt-3 font-raleway text-[28px] font-bold leading-tight text-black">
+                          B2B software
+                        </p>
+                        <p className="mt-3 font-dmSans text-[14px] leading-[1.7] text-black/70">
+                          Products, platforms and internal tools built around real workflows.
+                        </p>
+                      </div>
+
+                      <div className="rounded-[20px] bg-black p-5 text-white ring-1 ring-black/10">
+                        <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-white/55">
+                          Delivery style
+                        </p>
+                        <p className="mt-3 font-raleway text-[28px] font-bold leading-tight text-colorOrangyRed">
+                          Senior-led
+                        </p>
+                        <p className="mt-3 font-dmSans text-[14px] leading-[1.7] text-white/72">
+                          Clear execution, practical technology choices, and weekly visibility.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="rounded-[20px] bg-white/80 p-5 ring-1 ring-black/10">
+                      <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/55">
+                        Browse by
+                      </p>
+                      <p className="mt-2 font-raleway text-[24px] font-bold leading-tight text-black">
+                        Web, apps, AI, platform work, and more.
+                      </p>
+                      <p className="mt-3 font-dmSans text-[15px] leading-[1.7] text-black/75">
+                        Use the filters below to move through the portfolio in the way that matches your project.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Portfolio */}
-        <section id="portfolio-section">
-          <div className="pb-40 xl:pb-[220px]">
-            <div className="global-container">
-              {/* Header */}
-              <div
-                className="jos mb-8 text-center lg:mb-12 xl:mb-14"
-                data-jos_animation="fade"
-              >
-                <div className="mx-auto md:max-w-xs lg:max-w-xl xl:max-w-[746px]">
-                  <h2 className={H2}>Proof, Not Promises.</h2>
-                  <p className={`${LEAD} mt-3 text-black/60`}>
-                    Browse our work to see how we help B2B SaaS founders launch and scale. Each case study details the timeframe, outcome, stack, and the key metrics that drive growth.
-                  </p>
-                </div>
-              </div>
-
-              {/* Filter Tabs */}
-              <div
-                className="jos mb-8 flex w-full flex-wrap items-center justify-center gap-2 sm:gap-3"
-                data-jos_animation="fade"
-                role="tablist"
-                aria-label="Portfolio filters"
-              >
-                {TABS.map((t) => {
+        <section id="portfolio-section" className="relative pb-28 lg:pb-36">
+          <div className="global-container px-4">
+            <div className="jos mb-8 lg:mb-10" data-jos_animation="fade">
+              <div className="liquid-glass inline-flex flex-wrap items-center gap-2 rounded-[50px] px-2 py-2" role="tablist" aria-label="Portfolio filters">
+                {visibleTabs.map((t) => {
                   const active = activeTab === t.key;
                   return (
                     <button
@@ -146,17 +288,17 @@ export default function PortfolioClient({ cases }) {
                       aria-selected={active}
                       aria-controls={tabPanelId}
                       className={[
-                        "rounded-full px-4 py-2 text-sm font-semibold transition-all",
+                        "rounded-[999px] px-4 py-3 font-dmSans text-[13px] font-semibold uppercase tracking-[0.1em] transition-all",
                         active
                           ? "bg-black text-white"
-                          : "bg-white text-black ring-1 ring-black/15 hover:ring-black/30",
+                          : "bg-transparent text-black/62 hover:bg-white/70",
                       ].join(" ")}
                     >
                       {t.label}
                       {counts[t.key] !== undefined && (
                         <span
                           className={[
-                            "ml-2 rounded-full px-2 py-0.5 text-xs",
+                            "ml-2 rounded-full px-2 py-0.5 text-[11px]",
                             active
                               ? "bg-white/20 text-white"
                               : "bg-black/5 text-black/70",
@@ -169,77 +311,85 @@ export default function PortfolioClient({ cases }) {
                   );
                 })}
               </div>
+            </div>
 
-              {/* Cards */}
-              <ul
-                id={tabPanelId}
-                role="tabpanel"
-                aria-live="polite"
-                className="flex flex-col gap-10 lg:gap-12"
-              >
-                {filtered.slice(0, visibleCount).map((cs, i) => (
-                  <li
-                    key={cs.id ?? cs.slug ?? cs._href ?? i}
-                    className="jos"
-                    data-jos_animation="fade-up"
-                    data-jos_delay={cs.delay}
-                  >
-                    <CaseStudyCard cs={cs} index={i} />
-                  </li>
-                ))}
+            <div className="jos mb-10 max-w-3xl" data-jos_animation="fade-up">
+              <p className={LABEL}>Selected work</p>
+              <h2 className={`${H2} mt-3 text-black`}>
+                Recent case studies and platform builds
+              </h2>
+              <p className={`${BODY} mt-4 max-w-2xl text-black/74`}>
+                Browse the work by category and open any case study for the fuller story, delivery scope, and implementation details.
+              </p>
+            </div>
 
-                {filtered.length === 0 && (
-                  <li className="rounded-2xl bg-white p-8 text-center ring-1 ring-black/10">
-                    <div className="font-raleway text-xl font-bold">
-                      No projects here... yet.
-                    </div>
-                    <p className="mt-2 text-black/70">
-                      Try another category or{" "}
-                      <Link href="/contact" className="underline">
-                        tell us what you’re building
-                      </Link>
-                      .
-                    </p>
-                  </li>
-                )}
-              </ul>
+            <ul
+              id={tabPanelId}
+              role="tabpanel"
+              aria-live="polite"
+              className="flex flex-col gap-8 lg:gap-10"
+            >
+              {filtered.slice(0, visibleCount).map((cs, i) => (
+                <li
+                  key={cs.id ?? cs.slug ?? cs._href ?? i}
+                  className="jos"
+                  data-jos_animation="fade-up"
+                  data-jos_delay={cs.delay}
+                >
+                  <CaseStudyCard cs={cs} index={i} />
+                </li>
+              ))}
 
-              {/* Show more */}
-              {remaining > 0 && (
-                <div className="jos mt-10" data-jos_animation="fade">
-                  <div className="relative">
-                    <div className="flex items-center gap-4">
-                      <div className="h-px flex-1 bg-black/10" />
-                      <button
-                        onClick={() => setVisibleCount((v) => v + 6)}
-                        className={BTN_SECONDARY}
-                      >
-                        <span>Show {Math.min(6, remaining)} more</span>
-                        <span className="relative -mr-1 grid h-5 w-5 place-content-center rounded-full bg-black text-white">
-                          <svg
-                            viewBox="0 0 20 20"
-                            className="h-3 w-3"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M6 7l4 4 4-4"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                        </span>
-                      </button>
-                      <div className="h-px flex-1 bg-black/10" />
-                    </div>
-                    <div className={`${MICRO} mt-2 text-center`}>
-                      Showing {Math.min(visibleCount, filtered.length)} of {filtered.length}
-                    </div>
+              {filtered.length === 0 && (
+                <li className="liquid-glass rounded-[28px] p-8 text-center">
+                  <div className="font-raleway text-2xl font-bold text-black">
+                    No projects here... yet.
+                  </div>
+                  <p className="mt-2 font-dmSans text-[16px] leading-[1.7] text-black/70">
+                    Try another category or{" "}
+                    <Link href="/contact" className="underline">
+                      tell us what you’re building
+                    </Link>
+                    .
+                  </p>
+                </li>
+              )}
+            </ul>
+
+            {remaining > 0 && (
+              <div className="jos mt-10" data-jos_animation="fade">
+                <div className="relative">
+                  <div className="flex items-center gap-4">
+                    <div className="h-px flex-1 bg-black/10" />
+                    <button
+                      onClick={() => setVisibleCount((v) => v + 6)}
+                      className={SHOW_MORE_BUTTON}
+                    >
+                      <span>Show {Math.min(6, remaining)} more</span>
+                      <span className="relative -mr-1 grid h-5 w-5 place-content-center rounded-full bg-black text-white">
+                        <svg
+                          viewBox="0 0 20 20"
+                          className="h-3 w-3"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M6 7l4 4 4-4"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                    <div className="h-px flex-1 bg-black/10" />
+                  </div>
+                  <div className={`${LABEL} mt-3 text-center`}>
+                    Showing {Math.min(visibleCount, filtered.length)} of {filtered.length}
                   </div>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </section>
       </main>

@@ -2,6 +2,7 @@
 
 import Header_01 from "@/components/header/Header_01";
 import Footer_01 from "@/components/footer/Footer";
+import Breadcrumb from "@/components/Breadcrumb";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,37 +15,40 @@ export default function BlogClient({ post }) {
 
   // Categories with counts
   const catCounts = (post.allBlogs || []).reduce((acc, b) => {
-    acc[b.category] = (acc[b.category] || 0) + 1;
+    if (!acc[b.category]) {
+      acc[b.category] = {
+        slug: b.category,
+        name: b.categoryLabel || b.category,
+        count: 0,
+      };
+    }
+    acc[b.category].count += 1;
     return acc;
   }, {});
-  const categories = Object.entries(catCounts)
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const categories = Object.values(catCounts).sort((a, b) => a.name.localeCompare(b.name));
 
   // Prev/Next by array order
   const idx = (post.blogs || []).findIndex((b) => b.slug === post.slug);
   const prev = (post.blogs || [])[idx - 1];
   const next = (post.blogs || [])[idx + 1];
+  const relatedPosts = (post.relatedReading || [])
+    .map((slug) => (post.allBlogs || []).find((blog) => blog.slug === slug))
+    .filter(Boolean);
+  const authorName = typeof post.author === "string" ? post.author : post.author?.name;
+  const authorUrl = typeof post.author === "string" ? "/about" : post.author?.url || "/about";
 
   return (
     <>
       <Header_01 />
       <main className="main-wrapper relative overflow-hidden">
-        {/* Breadcrumb */}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                <h1 className="breadcrumb-title">{post.title}</h1>
-                <ul className="breadcrumb-nav">
-                  <li><Link href="/">Home</Link></li>
-                  <li><Link href="/blogs">The Playbook</Link></li>
-                  <li>{post.category}</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Breadcrumb
+          title={post.title}
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Blog", href: "/blogs" },
+            { label: post.title },
+          ]}
+        />
 
         {/* Blog Section */}
         <div className="blog-section">
@@ -73,25 +77,35 @@ export default function BlogClient({ post }) {
                       {/* Meta */}
                       <ul className="flex flex-wrap items-center gap-6">
                         <li className="relative font-semibold after:absolute after:left-full after:top-1/2 after:h-[7px] after:w-[7px] after:-translate-y-1/2 after:translate-x-2 after:rounded-full after:bg-colorCodGray last:after:hidden">
-                          <Link href={`/blogs?category=${encodeURIComponent(post.category)}`} className="hover:text-colorOrangyRed">
-                            {post.category}
+                          <Link href={`/blogs/category/${post.category}`} className="hover:text-colorOrangyRed">
+                            {post.categoryLabel || post.category}
                           </Link>
                         </li>
                         <li className="relative font-semibold after:absolute after:left-full after:top-1/2 after:h-[7px] after:w-[7px] after:-translate-y-1/2 after:translate-x-2 after:rounded-full after:bg-colorCodGray last:after:hidden">
                           <span className="hover:text-colorOrangyRed">{formatDate(post.date)}</span>
                         </li>
+                        {authorName && (
+                          <li className="relative font-semibold after:absolute after:left-full after:top-1/2 after:h-[7px] after:w-[7px] after:-translate-y-1/2 after:translate-x-2 after:rounded-full after:bg-colorCodGray last:after:hidden">
+                            <Link href={authorUrl} className="hover:text-colorOrangyRed">
+                              By {authorName}
+                            </Link>
+                          </li>
+                        )}
                       </ul>
 
-                      {/* Title and intro */}
-                      <h2 className="mb-3 mt-5">{post.title}</h2>
-                      {post.excerpt && <p className="mb-7 text-lg leading-relaxed last:mb-0">{post.excerpt}</p>}
+                      {/* Intro */}
+                      {post.excerpt && (
+                        <p className="mb-7 mt-5 font-dmSans text-[18px] leading-[1.7] last:mb-0">
+                          {post.excerpt}
+                        </p>
+                      )}
 
                       {/* Numbered points (keeps your structure) */}
                       {Array.isArray(post.points) && post.points.length > 0 && (
                         <ul className="mb-7 flex flex-col gap-7 last:mb-0">
                           {post.points.map((p, i) => (
                             <li key={i}>
-                              <div className="font-semibold">{`${i + 1}. ${p.title}`}</div>
+                              <h2 className="font-raleway text-[32px] font-bold leading-tight text-black">{p.title}</h2>
                               {p.image && (
                                 <div className="my-4 overflow-hidden rounded-[10px]">
                                   <Image
@@ -103,7 +117,7 @@ export default function BlogClient({ post }) {
                                   />
                                 </div>
                               )}
-                              <p className="mb-7 last:mb-0">{p.body}</p>
+                              <p className="mb-7 font-dmSans text-[16px] leading-[1.7] last:mb-0">{p.body}</p>
                             </li>
                           ))}
                         </ul>
@@ -112,12 +126,12 @@ export default function BlogClient({ post }) {
                       {/* Takeaways */}
                       {Array.isArray(post.takeaways) && post.takeaways.length > 0 && (
                         <>
-                          <div className="font-semibold">Key Takeaways for Founders</div>
+                          <h2 className="font-raleway text-[32px] font-bold leading-tight text-black">Key Takeaways for Founders</h2>
                           <ul className="mb-7 last:mb-0">
                             {post.takeaways.map((t, i) => (
                               <li
                                 key={i}
-                                className="relative pl-[30px] after:absolute after:left-[10px] after:top-3 after:h-[5px] after:w-[5px] after:rounded-[50%] after:bg-black"
+                                className="relative pl-[30px] font-dmSans text-[16px] leading-[1.7] after:absolute after:left-[10px] after:top-3 after:h-[5px] after:w-[5px] after:rounded-[50%] after:bg-black"
                               >
                                 {t}
                               </li>
@@ -126,9 +140,73 @@ export default function BlogClient({ post }) {
                         </>
                       )}
 
+                      {post.internalLinks?.solution && post.internalLinks?.service && (
+                        <>
+                          <h2 className="font-raleway text-[32px] font-bold leading-tight text-black">Where to Go Next</h2>
+                          <p className="mb-7 font-dmSans text-[16px] leading-[1.7]">
+                            If you want help applying this playbook, explore our{" "}
+                            <Link href={post.internalLinks.solution.href} className="font-semibold text-colorOrangyRed hover:text-black">
+                              {post.internalLinks.solution.label}
+                            </Link>{" "}
+                            or start with the{" "}
+                            <Link href={post.internalLinks.service.href} className="font-semibold text-colorOrangyRed hover:text-black">
+                              {post.internalLinks.service.label}
+                            </Link>
+                            .
+                          </p>
+                        </>
+                      )}
+
+                      {relatedPosts.length > 0 && (
+                        <>
+                          <h2 className="font-raleway text-[32px] font-bold leading-tight text-black">Related Reading</h2>
+                          <ul className="mb-7 flex flex-col gap-3">
+                            {relatedPosts.map((related) => (
+                              <li key={related.slug} className="font-dmSans text-[16px] leading-[1.7]">
+                                <Link href={`/blogs/${related.slug}`} className="font-semibold text-black hover:text-colorOrangyRed">
+                                  {related.title}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+
+                      {post.internalLinks?.cta && (
+                        <aside className="mb-7 rounded-[20px] border border-black/10 bg-colorLinenRuffle p-6 lg:p-8">
+                          <p className="font-dmSans text-[16px] leading-[1.7] text-black">
+                            {post.internalLinks.cta}
+                          </p>
+                          <div className="mt-5 flex flex-wrap gap-4">
+                            {post.internalLinks.solution && (
+                              <Link
+                                href={post.internalLinks.solution.href}
+                                className="font-dmSans text-[15px] font-medium text-black hover:text-colorOrangyRed"
+                              >
+                                Explore {post.internalLinks.solution.label}
+                              </Link>
+                            )}
+                            {post.internalLinks.service && (
+                              <Link
+                                href={post.internalLinks.service.href}
+                                className="font-dmSans text-[15px] font-medium text-black hover:text-colorOrangyRed"
+                              >
+                                See the {post.internalLinks.service.label}
+                              </Link>
+                            )}
+                            <Link
+                              href="/contact"
+                              className="font-dmSans text-[15px] font-medium text-black hover:text-colorOrangyRed"
+                            >
+                              Book a free 30-minute call
+                            </Link>
+                          </div>
+                        </aside>
+                      )}
+
                       {/* Closing */}
-                      {post.closing && <p className="mb-7 last:mb-0">{post.closing}</p>}
-                      {post.thanks && <p className="mb-7 last:mb-0">{post.thanks}</p>}
+                      {post.closing && <p className="mb-7 font-dmSans text-[16px] leading-[1.7] last:mb-0">{post.closing}</p>}
+                      {post.thanks && <p className="mb-7 font-dmSans text-[16px] leading-[1.7] last:mb-0">{post.thanks}</p>}
                     </article>
 
                     {/* Post events */}
@@ -292,10 +370,10 @@ export default function BlogClient({ post }) {
                     <div className="relative mb-[30px] inline-block pb-[10px] text-lg font-semibold after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-black">
                       Categories
                     </div>
-                    <ul>
-                      {categories.map((c) => (
-                        <li key={c.name} className="mb-6 last:mb-0">
-                          <Link href={`/blogs?category=${encodeURIComponent(c.name)}`} className="text-black hover:text-colorOrangyRed">
+                      <ul>
+                        {categories.map((c) => (
+                        <li key={c.slug} className="mb-6 last:mb-0">
+                          <Link href={`/blogs/category/${c.slug}`} className="text-black hover:text-colorOrangyRed">
                             {c.name} ({String(c.count).padStart(2, "0")})
                           </Link>
                         </li>

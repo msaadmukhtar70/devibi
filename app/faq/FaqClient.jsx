@@ -1,13 +1,12 @@
 'use client';
-import useAccordion from "@/components/hooks/useAccordion";
 import useTabs from "@/components/hooks/useTabs";
 import Image from "next/image";
 import Link from "next/link";
 import { FAQ_DATA } from "@/lib/faq-data";
+import FAQAccordion from "@/components/FAQAccordion";
 
 
 export default function FaqClient() {
-    const [activeIndex, handleAccordion] = useAccordion();
     const [activeTab, handleTab] = useTabs();
 
     return (
@@ -43,36 +42,19 @@ export default function FaqClient() {
                             <div>
                                 {FAQ_DATA.map((tabData, tabIndex) => (
                                     activeTab === tabIndex && (
-                                        <ul
+                                        <div
                                             key={tabData.category}
-                                            className="accordion tab-content flex flex-col gap-y-6"
+                                            className="tab-content"
                                         >
-                                            {tabData.questions.map((item, itemIndex) => (
-                                                <li
-                                                    key={item.q}
-                                                    className={`jos accordion-item is-2 rounded-[10px] border-[1px] border-[#EAEDF0] bg-white px-7 py-[30px] ${
-                                                        activeIndex === itemIndex ? "active" : ""
-                                                    }`}
-                                                    data-jos_delay="0.1"
-                                                    onClick={() => handleAccordion(itemIndex)}
-                                                >
-                                                    <div className="accordion-header flex items-center justify-between text-xl leading-[1.2] -tracking-[0.5px] lg:text-[28px]">
-                                                        <h5>{item.q}</h5>
-                                                        <div className="accordion-icon">
-                                                            <Image
-                                                                src="/assets/img_placeholder/plus.svg"
-                                                                width={24}
-                                                                height={24}
-                                                                alt="plus"
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <div className="accordion-content text-[#2C2C2C]">
-                                                        <p>{item.a}</p>
-                                                    </div>
-                                                </li>
-                                            ))}
-                                        </ul>
+                                            <FAQAccordion
+                                                items={tabData.questions}
+                                                defaultOpenIndex={0}
+                                                containerClassName="accordion flex flex-col gap-y-6"
+                                                itemClassName="jos rounded-[10px] border-[1px] border-[#EAEDF0] bg-white px-7 py-[30px]"
+                                                buttonClassName="w-full flex items-center justify-between gap-6 text-left font-raleway text-xl font-semibold leading-[1.2] -tracking-[0.5px] text-black transition-colors hover:text-colorOrangyRed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-colorOrangyRed focus-visible:ring-offset-2 rounded lg:text-[28px]"
+                                                answerClassName="font-dmSans text-[15px] leading-[1.7] text-[#2C2C2C]"
+                                            />
+                                        </div>
                                     )
                                 ))}
                             </div>

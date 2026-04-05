@@ -10,6 +10,25 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/team',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/insights',
+        destination: '/blogs',
+        permanent: true,
+      },
+      {
+        source: '/insights/:slug',
+        destination: '/blogs/:slug',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const securityHeaders = [
       {

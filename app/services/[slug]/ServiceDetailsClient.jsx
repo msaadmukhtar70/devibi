@@ -2,10 +2,13 @@
 
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
+import Breadcrumb from "@/components/Breadcrumb";
 import FsLightbox from "fslightbox-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import FAQAccordion from "@/components/FAQAccordion";
+import VideoPlayButton from "@/components/media/VideoPlayButton";
 
 export default function ServiceDetailsClient({ slug, data }) {
   const [toggler, setToggler] = useState(false);
@@ -138,25 +141,14 @@ const deliverableGroups = groupsRaw
         {/* dotted backdrop */}
         <div className="pointer-events-none absolute inset-0 -z-[1] bg-[radial-gradient(rgba(0,0,0,0.06)_1px,transparent_1px)] [background-size:18px_18px]" />
 
-        {/*...::: Breadcrumb :::... */}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                <h1 className="breadcrumb-title">{SERVICE.title}</h1>
-                <ul className="breadcrumb-nav">
-                  <li>
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li>
-                    <Link href="/services">Services</Link>
-                  </li>
-                  <li>Service Details</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Breadcrumb
+          title={SERVICE.title}
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Services", href: "/services" },
+            { label: SERVICE.title },
+          ]}
+        />
 
         {/*...::: Overview :::... */}
         <section id="overview">
@@ -468,16 +460,7 @@ const deliverableGroups = groupsRaw
                   className="h-80 w-full object-cover object-center lg:h-[35rem] xl:h-full"
                   priority
                 />
-                <button
-                  className="absolute left-1/2 top-1/2 z-[1] -translate-x-1/2 -translate-y-1/2"
-                  aria-label="Play video"
-                  onClick={() => setToggler(!toggler)}
-                >
-                  <div className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full border-[3px] border-black text-lg font-bold backdrop-blur-[2px] transition-all duration-300 hover:bg-colorOrangyRed hover:text-white">
-                    Play
-                    <div className="absolute -z-[1] h-[110%] w-[110%] animate-[ping_1.5s_ease-in-out_infinite] rounded-full bg-gray-600 opacity-30" />
-                  </div>
-                </button>
+                <VideoPlayButton onClick={() => setToggler((current) => !current)} />
               </div>
               <FsLightbox
                 toggler={toggler}
@@ -498,31 +481,33 @@ const deliverableGroups = groupsRaw
                 <div className="my-10 h-[1px] w-full bg-colorCodGray" />
                 <ul className="flex flex-col justify-center gap-x-11 gap-y-8 text-center sm:flex-row md:text-left xl:justify-normal xl:text-left xxl:gap-x-20">
                   <li>
-                    <h3
-                      className="text-5xl text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
+                    <p
+                      className="font-raleway text-5xl font-bold leading-none text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
                       data-module="countup"
+                      aria-label="98 percent client satisfaction"
                     >
                       <span className="start-number" data-countup-number={98}>
                         98
                       </span>
                       %
-                    </h3>
-                    <span className={`${LEAD} block text-white`}>
+                    </p>
+                    <p className={`${LEAD} block font-dmSans text-white`}>
                       Client satisfaction
-                    </span>
+                    </p>
                   </li>
                   <li>
-                    <h3
-                      className="text-5xl text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
+                    <p
+                      className="font-raleway text-5xl font-bold leading-none text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
                       data-module="countup"
+                      aria-label="10 weeks to MVP average"
                     >
                       <span className="start-number" data-countup-number={10}>
                         10
                       </span>
-                    </h3>
-                    <span className={`${LEAD} block text-white`}>
+                    </p>
+                    <p className={`${LEAD} block font-dmSans text-white`}>
                       Weeks to MVP avg.
-                    </span>
+                    </p>
                   </li>
                 </ul>
               </div>
@@ -754,28 +739,13 @@ const deliverableGroups = groupsRaw
                 </div>
               </div>
 
-              <ul className="mx-auto max-w-3xl">
-                {faqs.map((f, i) => (
-                  <li
-                    key={f.q}
-                    className="jos border-b border-[#DBD6CF] py-6 first:pt-0 last:border-b-0"
-                    data-jos_animation="fade-up"
-                    data-jos_delay={`${0.05 * (i + 1)}`}
-                  >
-                    <details className="group">
-                      <summary className="flex cursor-pointer list-none items-center justify-between font-dmSans text-xl font-bold leading-[1.2] -tracking-[0.5px] lg:text-[28px]">
-                        <span>{f.q}</span>
-                        <span className="ml-6 grid h-7 w-7 place-content-center rounded-full ring-1 ring-black/10 transition-all group-open:bg-black group-open:text-white">
-                          +
-                        </span>
-                      </summary>
-                      <div className={`${BODY} mt-3 pr-2 text-[#2C2C2C]`}>
-                        {f.a}
-                      </div>
-                    </details>
-                  </li>
-                ))}
-              </ul>
+              <FAQAccordion
+                items={faqs}
+                containerClassName="mx-auto max-w-3xl"
+                itemClassName="border-b border-[#DBD6CF] py-6 first:pt-0 last:border-b-0"
+                buttonClassName="w-full flex items-center justify-between gap-6 text-left font-raleway text-xl font-semibold leading-[1.2] -tracking-[0.5px] text-black transition-colors hover:text-colorOrangyRed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-colorOrangyRed focus-visible:ring-offset-2 rounded lg:text-[28px]"
+                answerClassName={`${BODY} pr-2 text-[#2C2C2C]`}
+              />
             </div>
           </div>
         </section>

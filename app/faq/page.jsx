@@ -4,7 +4,7 @@ export const dynamic = 'error';
 
 import Header_01 from "@/components/header/Header_01";
 import Footer_01 from "@/components/footer/Footer";
-import Link from "next/link";
+import Breadcrumb from "@/components/Breadcrumb";
 import FaqClient from "./FaqClient";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqLD, webPageLD, breadcrumbLD } from "@/lib/jsonld";
@@ -34,23 +34,13 @@ export default function FaqPage() {
     <>
       <Header_01 />
       <main className="main-wrapper relative overflow-hidden">
-        {/*...::: Breadcrumb Section Start :::... */}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                <h1 className="breadcrumb-title">Frequently Asked Questions</h1>
-                <ul className="breadcrumb-nav">
-                  <li>
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li>FAQs</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/*...::: Breadcrumb Section End :::... */}
+        <Breadcrumb
+          title="Frequently Asked Questions"
+          items={[
+            { label: "Home", href: "/" },
+            { label: "FAQs" },
+          ]}
+        />
 
         <FaqClient />
       <JsonLd id="ld-faqpage" data={web} />

@@ -1,13 +1,28 @@
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
+import Breadcrumb from "@/components/Breadcrumb";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbLD } from "@/lib/jsonld";
 import Image from "next/image";
 import Link from "next/link";
 
 function signup() {
+  const crumbs = breadcrumbLD([
+    { name: "Home", item: "/" },
+    { name: "Sign Up", item: "/signup" },
+  ]);
+
 	return (
 		<>
 			<Header_01 />
 			<main className="main-wrapper relative overflow-hidden">
+				<Breadcrumb
+					title="Create Account"
+					items={[
+						{ label: "Home", href: "/" },
+						{ label: "Sign Up" },
+					]}
+				/>
 				{/*...::: Signup Section Start :::... */}
 				<section id="signup-section">
 					{/* Section Spacer */}
@@ -15,7 +30,7 @@ function signup() {
 						{/* Section Container */}
 						<div className="global-container">
 							<div className="mx-auto max-w-[910px] text-center">
-								<h1 className="mb-[50px]">Create Account</h1>
+								<h2 className="mb-[50px]">Create Account</h2>
 								<div className="block rounded-lg bg-white px-[30px] py-[50px] text-left shadow-[0_4px_60px_0_rgba(0,0,0,0.1)] sm:px-10">
 									{/* Sign Up Form */}
 									<form
@@ -176,6 +191,7 @@ function signup() {
 				</section>
 				{/*...::: Signup Section End :::... */}
 			</main>
+			<JsonLd id="ld-breadcrumb-signup" data={crumbs} />
 			<Footer_01 />
 		</>
 	);

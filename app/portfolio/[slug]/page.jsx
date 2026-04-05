@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbLD, caseStudyLD } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
 import Header_01 from "@/components/header/Header_01";
+import Breadcrumb from "@/components/Breadcrumb";
 import Footer from "@/components/footer/Footer";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,25 +101,14 @@ export default function Page({ params }) {
         {/* dotted motif background */}
         <div className="pointer-events-none absolute inset-0 -z-[1] bg-[radial-gradient(rgba(0,0,0,0.06)_1px,transparent_1px)] [background-size:18px_18px]" />
 
-        {/* ----------------------------- Breadcrumb ----------------------------- */}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                <h1 className="breadcrumb-title">{cs.title}</h1>
-                <ul className="breadcrumb-nav">
-                  <li>
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li>
-                    <Link href="/portfolio">Portfolio</Link>
-                  </li>
-                  <li>Case Study</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Breadcrumb
+          title={cs.title}
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Portfolio", href: "/portfolio" },
+            { label: cs.title },
+          ]}
+        />
 
         {/* ------------------------------ Hero + Snapshot ------------------------------ */}
         <Section id="hero">

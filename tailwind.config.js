@@ -29,7 +29,7 @@ module.exports = {
         clashDisplay: ['var(--font-clash-display)', 'sans-serif'],
         raleway: ['var(--font-raleway)', 'sans-serif'],
         spaceGrotesk: ['var(--font-space-grotesk)', 'sans-serif'],
-        body: ['Inter', 'sans-serif'],
+        body: ['var(--font-DMSans)', 'sans-serif'],
       },
 
       colors: {

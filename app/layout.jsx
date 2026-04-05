@@ -1,5 +1,4 @@
 import localFont from 'next/font/local';
-import { Inter } from 'next/font/google';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import '@/styles/globals.css';
@@ -31,11 +30,9 @@ const SpaceGrotesk = localFont({
   variable: '--font-space-grotesk',
 });
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.devibi.com"),
-  title: { default: "Devibi", template: "%s — Devibi" },
+  title: { default: "Devibi", template: "%s" },
   description: "We design & build B2B SaaS that ships cleanly to dev."
 };
 
@@ -49,9 +46,9 @@ export default function RootLayout({ children }) {
   const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/devibi/30min?primary_color=1a1a1a";
 
   return (
-    <html lang='en'>
+    <html lang="en-GB">
       <body
-        className={`${DMSans.variable} ${ClashDisplay.variable} ${Raleway.variable} ${SpaceGrotesk.variable} ${inter.variable}`}
+        className={`${DMSans.variable} ${ClashDisplay.variable} ${Raleway.variable} ${SpaceGrotesk.variable}`}
       >
         {/* GA4 */}
         <Script

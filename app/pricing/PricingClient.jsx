@@ -1,294 +1,346 @@
 "use client";
+
+import Link from "next/link";
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
-import PricingTabs from "@/components/PricingTabs";
+import Breadcrumb from "@/components/Breadcrumb";
 import PricingAccordion from "@/components/PricingAccordion";
-import Image from "next/image";
-import Link from "next/link";
-import useAccordion from "@/components/hooks/useAccordion";
 import useTabs from "@/components/hooks/useTabs";
+
+const H1 =
+  "font-raleway text-[40px] font-bold leading-tight sm:text-[48px] lg:text-[56px] xl:text-[64px]";
+const H2 =
+  "font-raleway text-[32px] font-bold leading-tight sm:text-[40px] lg:text-[48px]";
+const LEAD = "font-dmSans text-[18px] leading-[1.7] text-colorCodGray";
+const PRIMARY_BUTTON =
+  "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-black px-8 py-4 font-dmSans text-[16px] text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white";
+const SECONDARY_BUTTON =
+  "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-transparent px-8 py-4 font-dmSans text-[16px] text-black after:bg-black hover:text-white";
+
+const pricingSignals = [
+  "✓ 48-hour scope response",
+  "✓ Weekly working demos",
+  "✓ Clear price bands upfront",
+];
+
+const fixedScopePlans = [
+  {
+    name: "Launch Blueprint",
+    label: "For idea validation",
+    price: "From $10k",
+    cadence: "Fixed price",
+    description:
+      "A one week sprint that defines scope, highlights risks, and delivers a clickable prototype with a clear MVP plan.",
+    features: [
+      "Clickable wireflows and demo script",
+      "Prioritized backlog with acceptance criteria",
+      "Risk and dependency register",
+      "MVP scope, timeline, and price range",
+    ],
+    href: "/services/launch-blueprint",
+    cta: "Learn more",
+  },
+  {
+    name: "MVP Sprint",
+    label: "For market launch",
+    price: "From $50k",
+    cadence: "Fixed price",
+    description:
+      "An 8 to 12 week build that ships a production ready V1, tested with real users and instrumented from day one.",
+    features: [
+      "Product design and UI kit",
+      "Working software with CI and docs",
+      "Weekly demos and story sign-off",
+      "QA, telemetry, and rollout plan",
+    ],
+    href: "/services/mvp-sprint",
+    cta: "Learn more",
+    featured: true,
+  },
+];
+
+const retainerPlans = [
+  {
+    name: "Activation Lift",
+    label: "For growth and onboarding",
+    price: "From $15k",
+    cadence: "Per month",
+    description:
+      "Ongoing experiments to improve activation, time to value, and retention while reducing support load.",
+    features: [
+      "Onboarding and funnel audit",
+      "A/B tests on pricing and paywalls",
+      "Event tracking and dashboards",
+      "Monthly growth report and roadmap",
+    ],
+    href: "/services/activation-lift",
+    cta: "Learn more",
+  },
+  {
+    name: "Dedicated Team",
+    label: "For scaling products",
+    price: "Custom quote",
+    cadence: "Monthly",
+    description:
+      "A senior product squad that works as your in-house team with clean interfaces, CI, and clear ownership.",
+    features: [
+      "2 to 4 senior engineers",
+      "Product and design lead",
+      "Rolling roadmap and weekly demos",
+      "Full integration with your tools",
+    ],
+    href: "/contact",
+    cta: "Get a quote",
+    featured: true,
+  },
+];
+
+function PricingCard({ plan, index }) {
+  return (
+    <li className="jos" data-jos_animation="fade-up" data-jos_delay={`${index * 0.1}`}>
+      <article
+        className={`liquid-glass h-full rounded-[28px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8 ${
+          plan.featured ? "ring-1 ring-colorOrangyRed/30" : ""
+        }`}
+      >
+        <div className="flex items-center justify-between gap-4">
+          <div className="inline-flex items-center gap-3">
+            <span className="font-dmSans text-[12px] font-semibold uppercase tracking-[0.14em] text-colorOrangyRed">
+              0{index + 1}
+            </span>
+            <span className="font-dmSans text-[11px] font-semibold uppercase tracking-[0.14em] text-black/42">
+              {plan.label}
+            </span>
+          </div>
+          {plan.featured ? (
+            <span className="rounded-full bg-colorOrangyRed px-3 py-1 font-dmSans text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+              Recommended
+            </span>
+          ) : null}
+        </div>
+
+        <h3 className="mt-6 font-raleway text-[32px] font-bold leading-[1.05] text-black">
+          {plan.name}
+        </h3>
+
+        <div className="mt-6 rounded-[22px] bg-white/78 p-5 ring-1 ring-black/10">
+          <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/55">
+            {plan.cadence}
+          </p>
+          <p className="mt-2 font-raleway text-[34px] font-bold leading-tight text-black">
+            {plan.price}
+          </p>
+          <p className="mt-3 font-dmSans text-[15px] leading-[1.7] text-black/75">
+            {plan.description}
+          </p>
+        </div>
+
+        <ul className="mt-6 space-y-3">
+          {plan.features.map((feature) => (
+            <li key={feature} className="flex items-start gap-3">
+              <span className="mt-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-colorOrangyRed/12 font-dmSans text-[11px] font-semibold text-colorOrangyRed">
+                ✓
+              </span>
+              <span className="font-dmSans text-[16px] leading-[1.7] text-black/78">
+                {feature}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8">
+          <Link
+            href={plan.href}
+            className={plan.featured ? PRIMARY_BUTTON : SECONDARY_BUTTON}
+          >
+            {plan.cta}
+          </Link>
+        </div>
+      </article>
+    </li>
+  );
+}
 
 function PricingClient() {
   const [activeTab, handleTab] = useTabs(0);
-  const [activeIndex, handleAccordion] = useAccordion(0);
+  const activePlans = activeTab === 0 ? fixedScopePlans : retainerPlans;
 
   return (
     <>
       <Header_01 />
-      <main className="main-wrapper relative overflow-hidden">
-        {/*...::: Breadcrumb Section Start :::... */}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                <h1 className="breadcrumb-title">Pricing & Engagement Models</h1>
-                <ul className="breadcrumb-nav">
-                  <li><Link href="/">Home</Link></li>
-                  <li>Pricing</li>
+      <main className="main-wrapper relative overflow-hidden bg-colorLinenRuffle">
+        <Breadcrumb
+          title="Pricing & Engagement Models"
+          titleClassName={H1}
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Pricing" },
+          ]}
+        />
+
+        <section className="relative overflow-hidden pb-20 pt-6 lg:pb-24">
+          <div className="liquid-orb liquid-orb-orange right-[-60px] top-12 h-[260px] w-[260px] lg:h-[340px] lg:w-[340px]" />
+          <div className="liquid-orb liquid-orb-orange left-[-40px] bottom-8 h-[180px] w-[180px] lg:h-[230px] lg:w-[230px]" />
+
+          <div className="global-container px-4">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] xl:gap-12">
+              <div className="relative z-[1]">
+                <div className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-2 font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/70">
+                  <span className="h-2 w-2 rounded-full bg-colorOrangyRed" />
+                  Founder-friendly pricing
+                </div>
+                <h1 className={`${H1} mt-6 max-w-[12ch] text-black`}>
+                  Clear pricing for defined outcomes
+                </h1>
+                <p className={`${LEAD} mt-6 max-w-3xl text-black/80`}>
+                  Two ways to work with us, both built for focused delivery.
+                  Choose a fixed-scope sprint when the outcome is clear, or a
+                  monthly retainer for ongoing product momentum. Transparent
+                  scope, weekly demos, and zero surprises.
+                </p>
+
+                <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {pricingSignals.map((item) => (
+                    <li
+                      key={item}
+                      className="liquid-glass rounded-[22px] px-5 py-4 font-dmSans text-[15px] leading-[1.7] text-black"
+                    >
+                      {item}
+                    </li>
+                  ))}
                 </ul>
               </div>
-            </div>
-          </div>
-        </section>
-        {/*...::: Breadcrumb Section End :::... */}
 
-        {/*...::: Pricing Section Start :::... */}
-        <section className="pricing-section">
-          <div className="pb-20 xl:pb-[150px]">
-            <div className="global-container">
-              {/* Section Content Block */}
-              <div className="jos mb-10 text-center lg:mb-12">
-                <div className="mx-auto max-w-md lg:max-w-3xl xl:max-w-[950px]">
-                  <h2>Simple, founder-friendly pricing</h2>
-                  <p className="text-lg mt-4 text-black/70">
-                    Two ways to work with us, both built for B2B SaaS. Choose a
-                    fixed-scope sprint when the outcome is clear, or a monthly
-                    retainer for ongoing growth. Transparent scope, weekly demos,
-                    and zero surprises.
-                  </p>
-                </div>
-              </div>
-
-              {/* Tabs */}
-              <div className="container mx-auto">
-                {/* Tab buttons */}
-                <div className="jos flex justify-center px-2" data-jos_delay="0.3">
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-[50px] border-2 border-black font-semibold px-2 py-1">
-                    <button
-                      className={`tab-button price-button transition-colors duration-150 ${activeTab === 0 ? "active" : ""}`}
-                      onClick={() => handleTab(0)}
-                      data-tab="fixed-scope"
-                    >
-                      Fixed-Scope Sprints
-                    </button>
-                    <button
-                      className={`tab-button price-button transition-colors duration-150 ${activeTab === 1 ? "active" : ""}`}
-                      onClick={() => handleTab(1)}
-                      data-tab="retainer"
-                    >
-                      Monthly Retainers
-                    </button>
+              <div className="liquid-glass rounded-[32px] p-5 lg:p-6">
+                <div className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,rgba(255,255,255,0.92),rgba(255,246,242,0.88))] p-6 ring-1 ring-black/10 lg:p-8">
+                  <div className="absolute right-6 top-6 h-24 w-24 rounded-full bg-colorOrangyRed/10 blur-2xl" />
+                  <div className="rounded-full bg-white/80 px-4 py-2 font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/70 backdrop-blur-sm">
+                    What you always get
                   </div>
-                </div>
 
-                <div className="mt-12 lg:mt-16 xl:mt-20">
-                  {/* FIXED-SCOPE TAB */}
-                  {activeTab === 0 && (
-                    <ul
-                      id="fixed-scope"
-                      className="tab-content mx-auto max-w-5xl grid grid-cols-1 gap-6 sm:grid-cols-2"
-                    >
-                      {/* Launch Blueprint */}
-                      <li
-                        className="jos group flex flex-col rounded-[10px] bg-colorLinenRuffle p-[30px] transition-colors duration-150 ease-out hover:bg-black"
-                        data-jos_animation="flip"
-                      >
-                        <h3 className="flex flex-wrap font-dmSans text-[28px] font-bold leading-[1.28] tracking-tighter text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          Launch Blueprint
-                        </h3>
-                        <span className="text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          For idea validation
-                        </span>
-                        <div className="my-5 h-[1px] w-full bg-[#DBD6CF]" />
-                        <h4 className="mb-4 flex flex-col font-dmSans text-5xl font-bold leading-none text-black transition-colors duration-150 ease-out group-hover:text-white md:text-6xl">
-                          Fixed price
-                          <span className="text-lg font-semibold">From $10k</span>
-                        </h4>
-                        <p className="mb-6 text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          A one week sprint that defines scope, highlights risks,
-                          and delivers a clickable prototype with a clear MVP plan.
+                  <div className="mt-8 space-y-5">
+                    <div className="rounded-[20px] bg-white/80 p-5 ring-1 ring-black/10">
+                      <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/55">
+                        Response window
+                      </p>
+                      <p className="mt-2 font-raleway text-[28px] font-bold leading-tight text-black">
+                        48-hour scope
+                      </p>
+                      <p className="mt-3 font-dmSans text-[15px] leading-[1.7] text-black/75">
+                        A short plan with features, risks, timeline and a price band.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="rounded-[20px] bg-white/70 p-5 ring-1 ring-black/10">
+                        <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/55">
+                          Delivery style
                         </p>
-                        <ul className="mb-10 flex flex-col gap-y-3">
-                          {[
-                            "Clickable wireflows and demo script",
-                            "Prioritized backlog with acceptance criteria",
-                            "Risk and dependency register",
-                            "MVP scope, timeline, and price range",
-                          ].map((feature) => (
-                            <li key={feature} className="flex items-center gap-x-3 font-bold transition-colors duration-150 ease-out group-hover:text-white">
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                        <Link
-                          href="/services/launch-blueprint"
-                          className="button mt-auto block rounded-[50px] border-2 border-black bg-transparent py-4 text-center text-black transition-colors duration-150 ease-out after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-black group-hover:border-colorOrangyRed group-hover:text-white"
-                        >
-                          Learn more
-                        </Link>
-                      </li>
-
-                      {/* MVP Sprint */}
-                      <li
-                        className="jos group flex flex-col rounded-[10px] bg-colorLinenRuffle p-[30px] transition-colors duration-150 ease-out hover:bg-black"
-                        data-jos_animation="flip"
-                      >
-                        <h3 className="flex flex-wrap font-dmSans text-[28px] font-bold leading-[1.28] tracking-tighter text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          MVP Sprint
-                        </h3>
-                        <span className="text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          For market launch
-                        </span>
-                        <div className="my-5 h-[1px] w-full bg-[#DBD6CF]" />
-                        <h4 className="mb-4 flex flex-col font-dmSans text-5xl font-bold leading-none text-black transition-colors duration-150 ease-out group-hover:text-white md:text-6xl">
-                          Fixed price
-                          <span className="text-lg font-semibold">From $50k</span>
-                        </h4>
-                        <p className="mb-6 text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          An 8 to 12 week build that ships a production ready V1,
-                          tested with real users and instrumented from day one.
+                        <p className="mt-3 font-raleway text-[28px] font-bold leading-tight text-black">
+                          Fixed outcomes
                         </p>
-                        <ul className="mb-10 flex flex-col gap-y-3">
-                          {[
-                            "Product design and UI kit",
-                            "Working software with CI and docs",
-                            "Weekly demos and story sign-off",
-                            "QA, telemetry, and rollout plan",
-                          ].map((feature) => (
-                            <li key={feature} className="flex items-center gap-x-3 font-bold transition-colors duration-150 ease-out group-hover:text-white">
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                        <Link
-                          href="/services/mvp-sprint"
-                          className="button mt-auto block rounded-[50px] border-2 border-black bg-transparent py-4 text-center text-black transition-colors duration-150 ease-out after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-black group-hover:border-colorOrangyRed group-hover:text-white"
-                        >
-                          Learn more
-                        </Link>
-                      </li>
-                    </ul>
-                  )}
-
-                  {/* RETAINER TAB */}
-                  {activeTab === 1 && (
-                    <ul
-                      id="retainer"
-                      className="tab-content mx-auto max-w-5xl grid grid-cols-1 gap-6 sm:grid-cols-2"
-                    >
-                      {/* Activation Lift */}
-                      <li
-                        className="jos group flex flex-col rounded-[10px] bg-colorLinenRuffle p-[30px] transition-colors duration-150 ease-out hover:bg-black"
-                        data-jos_animation="flip"
-                      >
-                        <h3 className="flex flex-wrap font-dmSans text-[28px] font-bold leading-[1.28] tracking-tighter text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          Activation Lift
-                        </h3>
-                        <span className="text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          For growth and onboarding
-                        </span>
-                        <div className="my-5 h-[1px] w-full bg-[#DBD6CF]" />
-                        <h4 className="mb-4 flex flex-col font-dmSans text-5xl font-bold leading-none text-black transition-colors duration-150 ease-out group-hover:text-white md:text-6xl">
-                          Monthly
-                          <span className="text-lg font-semibold">From $15k per month</span>
-                        </h4>
-                        <p className="mb-6 text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          Ongoing experiments to improve activation, time to value,
-                          and retention while reducing support load.
+                        <p className="mt-3 font-dmSans text-[14px] leading-[1.7] text-black/70">
+                          Clear deliverables and acceptance criteria from the start.
                         </p>
-                        <ul className="mb-10 flex flex-col gap-y-3">
-                          {[
-                            "Onboarding and funnel audit",
-                            "A/B tests on pricing and paywalls",
-                            "Event tracking and dashboards",
-                            "Monthly growth report and roadmap",
-                          ].map((feature) => (
-                            <li key={feature} className="flex items-center gap-x-3 font-bold transition-colors duration-150 ease-out group-hover:text-white">
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                        <Link
-                          href="/services/activation-lift"
-                          className="button mt-auto block rounded-[50px] border-2 border-black bg-transparent py-4 text-center text-black transition-colors duration-150 ease-out after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-black group-hover:border-colorOrangyRed group-hover:text-white"
-                        >
-                          Learn more
-                        </Link>
-                      </li>
+                      </div>
 
-                      {/* Dedicated Team */}
-                      <li
-                        className="jos group flex flex-col rounded-[10px] bg-colorLinenRuffle p-[30px] transition-colors duration-150 ease-out hover:bg-black"
-                        data-jos_animation="flip"
-                      >
-                        <h3 className="flex flex-wrap font-dmSans text-[28px] font-bold leading-[1.28] tracking-tighter text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          Dedicated Team
-                        </h3>
-                        <span className="text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          For scaling products
-                        </span>
-                        <div className="my-5 h-[1px] w-full bg-[#DBD6CF]" />
-                        <h4 className="mb-4 flex flex-col font-dmSans text-5xl font-bold leading-none text-black transition-colors duration-150 ease-out group-hover:text-white md:text-6xl">
-                          Monthly
-                          <span className="text-lg font-semibold">Custom quote</span>
-                        </h4>
-                        <p className="mb-6 text-lg text-black transition-colors duration-150 ease-out group-hover:text-white">
-                          A senior product squad that works as your in-house team
-                          with clean interfaces, CI, and clear ownership.
+                      <div className="rounded-[20px] bg-black p-5 text-white ring-1 ring-black/10">
+                        <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-white/55">
+                          Visibility
                         </p>
-                        <ul className="mb-10 flex flex-col gap-y-3">
-                          {[
-                            "2 to 4 senior engineers",
-                            "Product and design lead",
-                            "Rolling roadmap and weekly demos",
-                            "Full integration with your tools",
-                          ].map((feature) => (
-                            <li key={feature} className="flex items-center gap-x-3 font-bold transition-colors duration-150 ease-out group-hover:text-white">
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                        <Link
-                          href="/contact"
-                          className="button mt-auto block rounded-[50px] border-2 border-black bg-transparent py-4 text-center text-black transition-colors duration-150 ease-out after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-black group-hover:border-colorOrangyRed group-hover:text-white"
-                        >
-                          Get a quote
-                        </Link>
-                      </li>
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/*...::: Pricing Section End :::... */}
+                        <p className="mt-3 font-raleway text-[28px] font-bold leading-tight text-colorOrangyRed">
+                          Weekly demos
+                        </p>
+                        <p className="mt-3 font-dmSans text-[14px] leading-[1.7] text-white/72">
+                          Working software shown every single week.
+                        </p>
+                      </div>
+                    </div>
 
-        {/*...::: FAQ Section Start :::... */}
-        <section className="faq-section">
-          <div className="pb-40 xl:pb-[200px]">
-            <div className="global-container">
-              <div className="grid grid-cols-1 gap-y-10 md:grid-cols-2">
-                <div className="jos flex flex-col" data-jos_animation="fade-right">
-                  <div className="mb-8 text-left lg:mb-16 xl:mb-6">
-                    <div className="mx-auto md:mx-0 md:max-w-none">
-                      <h2>Pricing and process FAQ</h2>
+                    <div className="rounded-[20px] bg-white/80 p-5 ring-1 ring-black/10">
+                      <p className="font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/55">
+                        Built for clarity
+                      </p>
+                      <p className="mt-2 font-raleway text-[24px] font-bold leading-tight text-black">
+                        Scope, demos and decisions that stay moving.
+                      </p>
+                      <p className="mt-3 font-dmSans text-[15px] leading-[1.7] text-black/75">
+                        Clear deliverables up front, weekly working reviews, and no dead time between questions and progress.
+                      </p>
                     </div>
                   </div>
-                  <div className="text-lg leading-[1.4] lg:text-[21px]">
-                    <p className="mb-7 last:mb-0">
-                      We keep pricing and process simple. You get clear scope,
-                      weekly demos, and acceptance criteria for every story. If
-                      you do not see your question here, reach out and we will
-                      answer in detail.
-                    </p>
-                    <Link
-                      href="/contact"
-                      className="button mt-5 rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
-                    >
-                      Ask a question
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="jos md:ml-10 lg:ml-20 xl:ml-32" data-jos_animation="fade-left">
-                  <PricingAccordion />
                 </div>
               </div>
             </div>
           </div>
         </section>
-        {/*...::: FAQ Section End :::... */}
+
+        <section className="relative pb-20 lg:pb-28">
+          <div className="global-container px-4">
+            <div className="jos flex justify-center" data-jos_delay="0.2">
+              <div className="liquid-glass inline-flex flex-wrap items-center gap-2 rounded-[50px] px-2 py-2">
+                <button
+                  className={`rounded-[999px] px-5 py-3 font-dmSans text-[14px] font-semibold uppercase tracking-[0.1em] transition-all ${
+                    activeTab === 0
+                      ? "bg-black text-white"
+                      : "text-black/62 hover:bg-white/70"
+                  }`}
+                  onClick={() => handleTab(0)}
+                  data-tab="fixed-scope"
+                >
+                  Fixed-Scope Sprints
+                </button>
+                <button
+                  className={`rounded-[999px] px-5 py-3 font-dmSans text-[14px] font-semibold uppercase tracking-[0.1em] transition-all ${
+                    activeTab === 1
+                      ? "bg-black text-white"
+                      : "text-black/62 hover:bg-white/70"
+                  }`}
+                  onClick={() => handleTab(1)}
+                  data-tab="retainer"
+                >
+                  Monthly Retainers
+                </button>
+              </div>
+            </div>
+
+            <ul className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:mt-16">
+              {activePlans.map((plan, index) => (
+                <PricingCard key={plan.name} plan={plan} index={index} />
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="relative pb-28 lg:pb-36">
+          <div className="liquid-orb liquid-orb-orange left-[-40px] top-10 h-[180px] w-[180px]" />
+          <div className="global-container px-4">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+              <div className="liquid-glass rounded-[30px] p-6 lg:sticky lg:top-28 lg:p-8">
+                <p className="font-dmSans text-[12px] font-semibold uppercase tracking-[0.14em] text-colorOrangyRed">
+                  Pricing FAQ
+                </p>
+                <h2 className={`${H2} mt-4 text-black`}>
+                  Questions about pricing and process
+                </h2>
+                <p className={`${LEAD} mt-5 text-black/78`}>
+                  We keep pricing simple. You get clear scope, weekly demos, and
+                  acceptance criteria for every story. If you do not see your
+                  question here, reach out and we will answer in detail.
+                </p>
+                <div className="mt-8">
+                  <Link href="/contact" className={PRIMARY_BUTTON}>
+                    Ask a question
+                  </Link>
+                </div>
+              </div>
+
+              <div className="liquid-glass rounded-[30px] p-6 lg:p-8">
+                <PricingAccordion />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer_01 />
     </>

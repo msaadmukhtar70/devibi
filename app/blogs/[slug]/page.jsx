@@ -1,5 +1,5 @@
 import JsonLd from "@/components/seo/JsonLd";
-import { BLOGS, getBlog } from "@/lib/blogs"; // adapt if needed
+import { ALL_BLOGS, BLOGS, getBlog } from "@/lib/blogs";
 import { baseMeta, urlFor } from "@/lib/seo/meta";
 import { breadcrumbLD, blogPostingLD } from "@/lib/jsonld";
 import BlogClient from "./BlogClient";
@@ -16,13 +16,23 @@ export function generateMetadata({ params }) {
   const post = getBlog(params.slug);
   if (!post) return {};
   const canonical = urlFor(`/blogs/${params.slug}`);
-  return baseMeta({
+  const meta = baseMeta({
     title: post.title,
     description: post.excerpt || post.description,
     canonical,
-    image: post.cover || "/og-default.jpg",
+    image: post.hero?.src || "/og-default.jpg",
     type: "article"
   });
+
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      locale: "en_GB",
+      publishedTime: post.date,
+      authors: [post.author?.name].filter(Boolean),
+    },
+  };
 }
 
 export default function Page({ params }) {
@@ -39,7 +49,7 @@ export default function Page({ params }) {
     canonical,
     title: post.title,
     description: post.excerpt || post.description,
-    image: post.cover,
+    image: post.hero?.src,
     datePublished: post.date,
     dateModified: post.updatedAt || post.date,
     author: post.author
@@ -47,7 +57,7 @@ export default function Page({ params }) {
 
   return (
     <>
-      <BlogClient post={{ ...post, allBlogs: BLOGS, blogs: BLOGS }} />
+      <BlogClient post={{ ...post, allBlogs: ALL_BLOGS, blogs: ALL_BLOGS }} />
       <JsonLd id="ld-breadcrumb" data={crumbs} />
       <JsonLd id="ld-blog" data={ld} />
     </>

@@ -1,1039 +1,123 @@
-// Force SSG + ISR (daily) and block SSR
 export const revalidate = 86400;
-export const dynamic = 'error';
+export const dynamic = "error";
 
-// Add minimal metadata
 export const metadata = {
-  title: 'Team - Expert SaaS Development Professionals',
-  description: 'Meet our senior designers, developers, and strategists who help startups build and launch successful B2B SaaS products.',
-  alternates: { canonical: '/team' },
+  title: "Work With Us | Devibi",
+  description:
+    "We're a senior-only, remote-first software development agency registered in Northern Ireland, UK. Interested in working together? Get in touch.",
+  alternates: { canonical: "https://www.devibi.com/team" },
 };
 
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
-import Image from "next/image";
-import Link from "next/link";
+import Breadcrumb from "@/components/Breadcrumb";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbLD } from "@/lib/jsonld";
 
-function Team() {
-	return (
-		<>
-			<Header_01 />
-			<main className="main-wrapper relative overflow-hidden">
-				{/*...::: Breadcrumb Section Start :::... */}
-				<section id="section-breadcrumb">
-					{/* Section Spacer */}
-					<div className="breadcrumb-wrapper">
-						{/* Section Container */}
-						<div className="global-container">
-							<div className="breadcrumb-block">
-								<h1 className="breadcrumb-title">Our Team</h1>
-								<ul className="breadcrumb-nav">
-									<li>
-										<Link href="/">Home</Link>
-									</li>
-									<li>Our Team</li>
-								</ul>
-							</div>
-						</div>
-						{/* Section Container */}
-					</div>
-					{/* Section Spacer */}
-				</section>
-				{/*...::: Breadcrumb Section End :::... */}
-				{/*...::: Team Section Start :::... */}
-				<section id="team-section">
-					{/* Section Spacer */}
-					<div className="pb-40 xl:pb-[220px]">
-						{/* Section Container */}
-						<div className="global-container">
-							{/* Section Content Block */}
-							<div className="jos mb-10 text-center lg:mb-16 xl:mb-20">
-								<div className="mx-auto md:max-w-xs lg:max-w-xl xl:max-w-[746px]">
-									<h2>Our team consists of a group of talents</h2>
-								</div>
-							</div>
-							{/* Section Content Block */}
-							{/* Team Member List */}
-							<ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.1"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-1.jpg"
-											alt="team-member-img-1"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Mr. Abraham Maslo
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">Chief AI Officer</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.2"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-2.jpg"
-											alt="team-member-img-2"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Willium Robert
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">Data Engineer</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.3"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-3.jpg"
-											alt="team-member-img-3"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Henry Fayol
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">Research Scientist</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.4"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-4.jpg"
-											alt="team-member-img-4"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Henry Martine
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">AI Researchers</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.5"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-5.jpg"
-											alt="team-member-img-5"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Jack Fox
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">NLP Expert</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.6"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-6.jpg"
-											alt="team-member-img-6"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Adam Smith
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">Project Manager</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.7"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-7.jpg"
-											alt="team-member-img-7"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Joo Bitler
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">Cyber Expert</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.8"
-								>
-									<div className="xl:h[300px] w-full overflow-hidden rounded-[20px] xxl:h-[400px]">
-										<Image
-											src="/assets/img_placeholder/th-1/team-member-img-8.jpg"
-											alt="team-member-img-8"
-											width={376}
-											height={400}
-											className="h-full w-full object-cover"
-										/>
-									</div>
-									<div className="mt-5">
-										<Link
-											href="/team-details"
-											className="font-dmSans text-[26px] leading-[1.33] hover:text-colorOrangyRed xxl:text-[30px]"
-										>
-											Homi Corn
-										</Link>
-										<div className="mt-3 flex flex-col justify-between gap-3 xxl:flex-row xxl:flex-wrap xxl:items-center">
-											<span className="text-[21px]">HR Manager</span>
-											<ul className="mt-auto flex gap-x-[15px]">
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.facebook.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-white.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/facebook-icon-black.svg"
-															alt="facebook"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.twitter.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-white.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/twitter-icon-black.svg"
-															alt="twitter"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.linkedin.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-white.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/linkedin-icon-black.svg"
-															alt="linkedin"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-												<li>
-													<Link
-														rel="noopener noreferrer"
-														href="http://www.instagram.com"
-														className="group relative flex h-[30px] w-[30px] items-center justify-center rounded-[50%] bg-black hover:bg-colorOrangyRed"
-													>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-white.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="opacity-100 group-hover:opacity-0"
-														/>
-														<Image
-															src="/assets/img_placeholder/th-1/instagram-icon-black.svg"
-															alt="instagram"
-															width={14}
-															height={14}
-															className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100"
-														/>
-													</Link>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</li>
-								{/* Team Member Item */}
-								{/* Team Member Item */}
-								<li
-									className="jos min-h-[400px] rounded-[20px] bg-colorLinenRuffle p-[20px]"
-									data-jos_animation="flip"
-									data-jos_delay="0.9"
-								>
-									<div className="flex h-full flex-col items-center justify-center text-center">
-										<div className="text-3xl font-semibold leading-[1.2] tracking-[-1px] text-black xl:text-[40px]">
-											You want to join our amazing team
-										</div>
-										<p className="mb-6 mt-4 text-lg leading-[1.4] xl:mb-[30px] xl:text-[21px]">
-											Specify the job you are applying for and introduce
-											yourself
-										</p>
-										<Link
-											href="/team"
-											className="button block w-full rounded-[50px] border-2 border-black bg-black py-4 text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white"
-										>
-											Join our team
-										</Link>
-									</div>
-								</li>
-								{/* Team Member Item */}
-							</ul>
-							{/* Team Member List */}
-						</div>
-						{/* Section Container */}
-					</div>
-					{/* Section Spacer */}
-				</section>
-				{/*...::: Team Section End :::... */}
-			</main>
-			<Footer_01 />
-		</>
-	);
+const H1 =
+  "font-raleway text-[40px] leading-[1.06] sm:text-[48px] lg:text-[64px] xl:text-[80px]";
+const H2 =
+  "font-raleway text-[32px] leading-[1.06] sm:text-[40px] lg:text-[48px]";
+const BODY = "font-dmSans text-[16px] leading-[1.7] text-black/80";
+
+export default function Team() {
+  const crumbs = breadcrumbLD([
+    { name: "Home", item: "/" },
+    { name: "Work With Devibi", item: "/team" },
+  ]);
+
+  return (
+    <>
+      <Header_01 />
+      <main className="main-wrapper relative overflow-hidden">
+        <Breadcrumb
+          title="Work With Devibi"
+          titleClassName={H1}
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Work With Devibi" },
+          ]}
+        />
+
+        <section id="work-with-devibi-intro">
+          <div className="pb-20 xl:pb-[130px]">
+            <div className="global-container">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,_1.2fr)_0.8fr]">
+                <div className="rounded-[20px] bg-colorLinenRuffle p-8 lg:p-10">
+                  <p className={BODY}>
+                    Devibi is a senior-only, remote-first team that helps UK founders and established firms scope, design, and ship software with less noise and more momentum.
+                  </p>
+                  <p className={`${BODY} mt-4`}>
+                    We are registered in Northern Ireland, UK, and we keep our teams deliberately lean so clients work directly with experienced product designers, developers, and strategists from day one.
+                  </p>
+                </div>
+                <div className="rounded-[20px] bg-black p-8 text-white lg:p-10">
+                  <p className="font-dmSans text-[13px] uppercase tracking-[0.14em] text-white/70">
+                    How we work
+                  </p>
+                  <p className="mt-4 font-raleway text-[28px] font-bold leading-tight">
+                    Small team. Senior people. Clear ownership.
+                  </p>
+                  <p className="mt-4 font-dmSans text-[16px] leading-[1.7] text-white/80">
+                    If that sounds like your kind of environment, we should talk.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="what-we-look-for">
+          <div className="pb-20 xl:pb-[130px]">
+            <div className="global-container">
+              <div className="mx-auto max-w-4xl">
+                <h2 className={H2}>What We Look For</h2>
+                <ul className="mt-8 space-y-4">
+                  {[
+                    "Senior product designers, developers, and strategists who can own outcomes without heavy supervision.",
+                    "People who are comfortable in a remote-first, async-friendly environment and communicate clearly with clients.",
+                    "Teammates who care about clean handoff, accessibility, and measurable business impact as much as visual polish or code quality.",
+                    "Builders who are pragmatic, collaborative, and confident challenging scope when it protects the result.",
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 rounded-[20px] bg-white p-6 ring-1 ring-black/10"
+                    >
+                      <span className="mt-2 inline-block h-2 w-2 rounded-full bg-colorOrangyRed" />
+                      <span className={BODY}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="open-roles">
+          <div className="pb-40 xl:pb-[200px]">
+            <div className="global-container">
+              <div className="rounded-[20px] bg-colorLinenRuffle p-8 lg:p-10">
+                <h2 className={H2}>Open Roles</h2>
+                <p className={`${BODY} mt-6 max-w-3xl`}>
+                  We&apos;re not actively hiring right now. But if you&apos;re a senior product designer, developer or strategist who aligns with how we work, we&apos;d love to hear from you.
+                </p>
+                <p className={`${BODY} mt-4`}>
+                  Email us at{" "}
+                  <a
+                    href="mailto:hello@devibi.com"
+                    className="font-semibold text-black underline decoration-colorOrangyRed underline-offset-4"
+                  >
+                    hello@devibi.com
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <JsonLd id="ld-breadcrumb-team" data={crumbs} />
+      <Footer_01 />
+    </>
+  );
 }
-
-export default Team;

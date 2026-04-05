@@ -1,0 +1,14 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /drafts/
+Disallow: /private/
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /404
+Disallow: /500
+Disallow: /search
+
+Sitemap: https://www.devibi.com/sitemap.xml

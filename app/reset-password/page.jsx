@@ -1,11 +1,26 @@
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
+import Breadcrumb from "@/components/Breadcrumb";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbLD } from "@/lib/jsonld";
 
 function ResetPassword() {
+  const crumbs = breadcrumbLD([
+    { name: "Home", item: "/" },
+    { name: "Reset Password", item: "/reset-password" },
+  ]);
+
 	return (
 		<>
 			<Header_01 />
 			<main className="main-wrapper relative overflow-hidden">
+				<Breadcrumb
+					title="Reset Password"
+					items={[
+						{ label: "Home", href: "/" },
+						{ label: "Reset Password" },
+					]}
+				/>
 				{/*...::: Password Reset Section Start :::... */}
 				<section id="password-reset-section">
 					{/* Section Spacer */}
@@ -13,7 +28,7 @@ function ResetPassword() {
 						{/* Section Container */}
 						<div className="global-container">
 							<div className="mx-auto max-w-[910px] text-center">
-								<h1 className="mb-[50px]">Reset Password</h1>
+								<h2 className="mb-[50px]">Reset Password</h2>
 								<div className="block rounded-lg bg-white px-[30px] py-[50px] text-left shadow-[0_4px_60px_0_rgba(0,0,0,0.1)] sm:px-10">
 									{/* Password Reset Form */}
 									<form
@@ -82,6 +97,7 @@ function ResetPassword() {
 				</section>
 				{/*...::: Password Reset Section End :::... */}
 			</main>
+			<JsonLd id="ld-breadcrumb-reset-password" data={crumbs} />
 			<Footer_01 />
 		</>
 	);

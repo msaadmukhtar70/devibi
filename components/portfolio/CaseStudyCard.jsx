@@ -5,10 +5,9 @@ import Link from "next/link";
 export default function CaseStudyCard({ cs, index = 0 }) {
   const reverse = index % 2 === 1;
 
-  // Typography tokens (keep in sync with site-wide tokens)
-  const H3 = "font-raleway text-[22px] leading-[1.2] sm:text-[24px] lg:text-[26px]";
-  const BODY = "text-[15px] leading-[1.65] sm:text-base";
-  const MICRO = "text-sm uppercase tracking-[0.12em] text-black/60";
+  const H3 = "font-raleway text-[24px] font-bold leading-[1.15] sm:text-[28px] lg:text-[32px]";
+  const BODY = "font-dmSans text-[15px] leading-[1.7] sm:text-[16px]";
+  const MICRO = "font-dmSans text-[12px] font-semibold uppercase tracking-[0.12em] text-black/48";
 
   const renderTech = (list = []) => {
     const shown = list.slice(0, 4);
@@ -56,13 +55,12 @@ export default function CaseStudyCard({ cs, index = 0 }) {
   };
 
   return (
-    <article className="group relative overflow-hidden rounded-[28px] bg-white ring-1 ring-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_60px_rgba(0,0,0,0.10)] hover:ring-2 hover:ring-colorOrangyRed/40">
+    <article className="group liquid-glass relative overflow-hidden rounded-[32px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgba(25,25,25,0.12)]">
       <div className={`relative flex flex-col md:flex-row ${reverse ? "md:flex-row-reverse" : ""}`}>
-        {/* Media */}
         <Link
           href={cs.href}
           aria-label={cs.title}
-          className="relative w-full md:w-[55%] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-colorOrangyRed"
+          className="relative w-full md:w-[54%] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-colorOrangyRed"
         >
           <div className="relative h-[320px] w-full md:h-[560px]">
             <Image
@@ -73,9 +71,9 @@ export default function CaseStudyCard({ cs, index = 0 }) {
               className="object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.04]"
               priority={index < 2}
             />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0.04),rgba(25,25,25,0.18))]" />
           </div>
 
-          {/* Chips */}
           <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-black backdrop-blur ring-1 ring-black/10">
               <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
@@ -100,22 +98,21 @@ export default function CaseStudyCard({ cs, index = 0 }) {
           </div>
         </Link>
 
-        {/* Content */}
-        <div className="relative w-full md:w-[45%]">
+        <div className="relative w-full md:w-[46%]">
           <div className="flex h-full flex-col justify-between p-6 sm:p-8 lg:p-10">
-            {/* Title + CTA */}
             <div className={`mb-6 flex items-start justify-between gap-4 ${reverse ? "md:flex-row-reverse" : ""}`}>
               <Link
                 href={cs.href}
                 className="group/title max-w-[34ch] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-colorOrangyRed"
               >
-                <h3 className={`${H3} font-bold`}>{cs.title}</h3>
+                <p className={MICRO}>{cs.tagline || cs.client}</p>
+                <h3 className={`${H3} mt-3 text-black`}>{cs.title}</h3>
                 <span className="sr-only">{cs.title}</span>
               </Link>
 
               <Link
                 href={cs.href}
-                className="grid h-12 w-12 place-content-center rounded-full ring-1 ring-black/10 transition-all duration-300 hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-colorOrangyRed"
+                className="grid h-12 w-12 place-content-center rounded-full bg-white/80 ring-1 ring-black/10 transition-all duration-300 hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-colorOrangyRed"
                 aria-label={`Open case study: ${cs.title}`}
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
@@ -131,19 +128,21 @@ export default function CaseStudyCard({ cs, index = 0 }) {
               </Link>
             </div>
 
-            {/* Meta */}
-            <div className="mb-5 text-sm text-black/60">
+            <div className="mb-5 font-dmSans text-sm text-black/60">
               {cs.client} • {cs.industry}
             </div>
 
-            {/* Services */}
+            <p className={`${BODY} mb-6 text-black/76`}>
+              {cs.summary || cs.overview}
+            </p>
+
             <div className="mb-5">
               <div className={`${MICRO} mb-2`}>Services</div>
               <div className="flex flex-wrap gap-2">
                 {(cs.services || []).slice(0, 3).map((s) => (
                   <span
                     key={s}
-                    className="inline-flex items-center gap-2 rounded-xl bg-colorLinenRuffle px-3 py-1 text-[12px] ring-1 ring-black/10"
+                    className="inline-flex items-center gap-2 rounded-xl bg-white/75 px-3 py-1 text-[12px] ring-1 ring-black/10"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-colorOrangyRed" />
                     {s}
@@ -152,16 +151,13 @@ export default function CaseStudyCard({ cs, index = 0 }) {
               </div>
             </div>
 
-            {/* Divider */}
             <div className="mb-5 h-[3px] w-20 rounded-full bg-colorOrangyRed/90" />
 
-            {/* Tech */}
             <div className="mb-5">
               <div className={`${MICRO} mb-2`}>Tech stack</div>
               <div className="flex flex-wrap gap-2">{renderTech(cs.tech || [])}</div>
             </div>
 
-            {/* Tags */}
             <div>
               <div className={`${MICRO} mb-2`}>Topics</div>
               <div className="flex flex-wrap gap-1.5">{renderTags(cs.tags || [])}</div>

@@ -3,7 +3,6 @@ export default function robots() {
   const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.devibi.com").replace(/\/$/, "");
 
   return {
-    host: site,
     rules: [
       {
         userAgent: "*",
@@ -16,7 +15,6 @@ export default function robots() {
           "/private/",
           "/login",
           "/signup",
-          "/team",
           "/reset-password",
           "/404",
           "/500",

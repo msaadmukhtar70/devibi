@@ -38,40 +38,24 @@ export const metadata = {
 
 import Footer_01 from "@/components/footer/Footer";
 import Header_01 from "@/components/header/Header_01";
+import Breadcrumb from "@/components/Breadcrumb";
 import ServicesAccordion from "@/components/ServicesAccordion";
 import Image from "next/image";
 import Link from "next/link";
 import { ALL_SERVICES } from "@/lib/services";
 import { generateServiceListJsonLd } from "@/lib/jsonld/services";
 import JsonLd from "@/components/seo/JsonLd";
-import { SITE, orgLD, websiteLD, breadcrumbLD } from "@/lib/jsonld";
+import { orgLD, websiteLD, breadcrumbLD, faqLD } from "@/lib/jsonld";
+import VideoPlayButton from "@/components/media/VideoPlayButton";
+import { SERVICES_FAQS } from "@/lib/page-faqs";
 
 function Services() {
-   const jsonLd = generateServiceListJsonLd(ALL_SERVICES);
-   const breadcrumb = breadcrumbLD([
+  const jsonLd = generateServiceListJsonLd(ALL_SERVICES);
+  const breadcrumb = breadcrumbLD([
     { name: "Home", item: "/" },
     { name: "Our Services", item: "/services" },
-   ]);
-
-  // BreadcrumbList JSON-LD (absolute URLs for SEO)
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://www.devibi.com/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Our Services",
-        item: "https://www.devibi.com/services",
-      },
-    ],
-  };
+  ]);
+  const servicesFaqJsonLd = faqLD(SERVICES_FAQS);
 
   // Typography tokens (keep styles consistent site-wide)
   const H1 =
@@ -92,36 +76,15 @@ function Services() {
 
   return (
     <>
-      {/* ItemList JSON-LD (existing) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {/* BreadcrumbList JSON-LD (added) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-
       <Header_01 />
       <main className="main-wrapper relative overflow-hidden">
-        {/*...::: Breadcrumb :::...*/}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                {/* Keep a single H1 per page for SEO; hero uses H2 */}
-                <h1 className="breadcrumb-title">Our Services</h1>
-                <ul className="breadcrumb-nav">
-                  <li>
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li>Our Services</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Breadcrumb
+          title="Our Services"
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Our Services" },
+          ]}
+        />
 
         {/*...::: Hero (concise value) :::...*/}
         <section id="services-hero">
@@ -163,17 +126,7 @@ function Services() {
                   priority
                 />
                 {/* Simple play CTA */}
-                <Link
-                  href="https://www.youtube.com/watch?v=3nQNiWdeH2Q"
-                  rel="noopener noreferrer"
-                  className="absolute left-1/2 top-1/2 z-[1] -translate-x-1/2 -translate-y-1/2"
-                  aria-label="Play our process overview video"
-                >
-                  <div className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full border-[3px] border-black text-lg font-bold backdrop-blur-[2px] transition-all duration-300 hover:bg-colorOrangyRed hover:text-white">
-                    Play
-                    <div className="absolute -z-[1] h-[110%] w-[110%] animate-[ping_1.5s_ease-in-out_infinite] rounded-full bg-gray-600 opacity-30" />
-                  </div>
-                </Link>
+                <VideoPlayButton href="https://www.youtube.com/watch?v=3nQNiWdeH2Q" />
               </div>
 
               {/* Copy */}
@@ -191,24 +144,26 @@ function Services() {
                 <div className="my-14 h-[1px] w-full bg-colorCodGray" />
                 <ul className="flex flex-col justify-center gap-x-11 gap-y-8 text-center sm:flex-row md:text-left xl:justify-normal xl:text-left xxl:gap-x-20">
                   <li>
-                    <h3
-                      className="text-5xl text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
+                    <p
+                      className="font-raleway text-5xl font-bold leading-none text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
+                      aria-label="7 days to a clickable prototype"
                     >
                       7
-                    </h3>
-                    <span className={`${LEAD} block text-white`}>
+                    </p>
+                    <p className={`${LEAD} block font-dmSans text-white`}>
                       Days to a clickable prototype
-                    </span>
+                    </p>
                   </li>
                   <li>
-                    <h3
-                      className="text-5xl text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
+                    <p
+                      className="font-raleway text-5xl font-bold leading-none text-colorOrangyRed md:text-6xl lg:text-7xl xl:text-7xl xxl:text-[120px]"
+                      aria-label="100 percent weekly demo success rate"
                     >
                       100%
-                    </h3>
-                    <span className={`${LEAD} block text-white`}>
+                    </p>
+                    <p className={`${LEAD} block font-dmSans text-white`}>
                       Weekly demo success rate
-                    </span>
+                    </p>
                   </li>
                 </ul>
               </div>
@@ -941,9 +896,10 @@ function Services() {
           </div>
         </section>
         <JsonLd id="ld-organization" data={orgLD} />
-       <JsonLd id="ld-website" data={websiteLD} />
-       <JsonLd id="ld-breadcrumb" data={breadcrumb} />
-       <JsonLd id="ld-services-itemlist" data={jsonLd} />
+        <JsonLd id="ld-website" data={websiteLD} />
+        <JsonLd id="ld-breadcrumb" data={breadcrumb} />
+        <JsonLd id="ld-services-itemlist" data={jsonLd} />
+        <JsonLd id="ld-services-faq" data={servicesFaqJsonLd} />
       </main>
       <Footer_01 />
     </>

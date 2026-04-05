@@ -1,9 +1,10 @@
-import { BLOGS } from "@/lib/blogs";
+import { ALL_BLOGS, BLOGS, getCategoryCounts } from "@/lib/blogs";
 import { baseMeta, urlFor } from "@/lib/seo/meta";
 import { breadcrumbLD, itemListLD } from "@/lib/jsonld";
 import JsonLd from "@/components/seo/JsonLd";
 import Header_01 from "@/components/header/Header_01";
 import Footer_01 from "@/components/footer/Footer";
+import Breadcrumb from "@/components/Breadcrumb";
 import Image from "next/image";
 import Link from "next/link";
 import BlogsClient from "./BlogsClient";
@@ -44,15 +45,7 @@ export default function Page() {
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
-  const initialPosts = sorted;
-
-  const catCounts = BLOGS.reduce((acc, b) => {
-    acc[b.category] = (acc[b.category] || 0) + 1;
-    return acc;
-  }, {});
-  const categories = Object.entries(catCounts)
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const categories = getCategoryCounts();
 
   const recent = sorted.slice(0, 3).map(blog => {
     const fullBlog = BLOGS.find(b => b.slug === blog.slug);
@@ -72,23 +65,13 @@ export default function Page() {
     <>
       <Header_01 />
       <main className="main-wrapper relative overflow-hidden">
-        {/*...::: Breadcrumb Section Start :::... */}
-        <section id="section-breadcrumb">
-          <div className="breadcrumb-wrapper">
-            <div className="global-container">
-              <div className="breadcrumb-block">
-                <h1 className="breadcrumb-title">The Devibi Playbook</h1>
-                <ul className="breadcrumb-nav">
-                  <li>
-                    <Link href="/">Home</Link>
-                  </li>
-                  <li>Blogs</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-        {/*...::: Breadcrumb Section End :::... */}
+        <Breadcrumb
+          title="The Devibi Playbook"
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Blog" },
+          ]}
+        />
 
         {/*...::: Blog Section Start :::... */}
         <section className="blog-section">
@@ -99,9 +82,7 @@ export default function Page() {
                 <div className="flex flex-col gap-y-10 lg:gap-y-14 xl:gap-y-20">
                   <Suspense fallback={<div>Loading playbooks...</div>}>
                     <BlogsClient 
-                      initialPosts={initialPosts}
-                      allBlogs={BLOGS}
-                      showAllPosts={true}
+                      allBlogs={ALL_BLOGS}
                     />
                   </Suspense>
                 </div>
@@ -136,9 +117,9 @@ export default function Page() {
                     </div>
                     <ul className="space-y-[15px]">
                       {categories.map((c) => (
-                        <li key={c.name} className="flex items-center justify-between">
+                        <li key={c.slug} className="flex items-center justify-between">
                           <Link
-                            href={`/blogs?category=${toParam(c.name.toLowerCase())}`}
+                            href={`/blogs/category/${c.slug}`}
                             className="text-black hover:text-colorOrangyRed"
                           >
                             {c.name}

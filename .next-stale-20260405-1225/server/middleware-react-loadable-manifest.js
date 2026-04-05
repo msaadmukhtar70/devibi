@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"app/ClientLayout.jsx -> jos-animation\":{\"id\":\"app/ClientLayout.jsx -> jos-animation\",\"files\":[\"static/chunks/_app-pages-browser_node_modules_jos-animation_dist_jos_js.js\"]}}"
