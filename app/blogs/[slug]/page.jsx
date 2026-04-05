@@ -17,8 +17,8 @@ export function generateMetadata({ params }) {
   if (!post) return {};
   const canonical = urlFor(`/blogs/${params.slug}`);
   const meta = baseMeta({
-    title: post.title,
-    description: post.excerpt || post.description,
+    title: post.metaTitle || post.title,
+    description: post.metaDescription || post.excerpt || post.description,
     canonical,
     image: post.hero?.src || "/og-default.jpg",
     type: "article"
@@ -48,7 +48,7 @@ export default function Page({ params }) {
   const ld = blogPostingLD({
     canonical,
     title: post.title,
-    description: post.excerpt || post.description,
+    description: post.metaDescription || post.excerpt || post.description,
     image: post.hero?.src,
     datePublished: post.date,
     dateModified: post.updatedAt || post.date,

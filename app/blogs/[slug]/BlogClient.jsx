@@ -8,7 +8,9 @@ import Link from "next/link";
 
 export default function BlogClient({ post }) {
   const formatDate = (d) =>
-    new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    new Date(d).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
+  const richTextClassName =
+    "font-dmSans text-[16px] leading-[1.8] text-black/80 [&_p]:mb-5 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-3 [&_a]:font-semibold [&_a]:text-colorOrangyRed [&_a]:transition-colors [&_a:hover]:text-black [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-colorOrangyRed [&_blockquote]:bg-colorLinenRuffle [&_blockquote]:px-6 [&_blockquote]:py-5 [&_blockquote]:italic [&_thead_th]:border-b [&_thead_th]:border-black/10 [&_thead_th]:bg-colorLinenRuffle [&_thead_th]:px-4 [&_thead_th]:py-3 [&_thead_th]:text-left [&_thead_th]:font-dmSans [&_thead_th]:text-[13px] [&_thead_th]:font-semibold [&_thead_th]:uppercase [&_thead_th]:tracking-[0.08em] [&_tbody_td]:border-b [&_tbody_td]:border-black/10 [&_tbody_td]:px-4 [&_tbody_td]:py-4 [&_tbody_td]:align-top";
 
   // Recent posts (exclude current)
   const recent = (post.allBlogs || []).filter((b) => b.slug !== post.slug).slice(0, 3);
@@ -93,15 +95,32 @@ export default function BlogClient({ post }) {
                         )}
                       </ul>
 
-                      {/* Intro */}
-                      {post.excerpt && (
+                      {post.introHtml ? (
+                        <div
+                          className={`mb-7 mt-5 text-[18px] leading-[1.7] ${richTextClassName}`}
+                          dangerouslySetInnerHTML={{ __html: post.introHtml }}
+                        />
+                      ) : post.excerpt ? (
                         <p className="mb-7 mt-5 font-dmSans text-[18px] leading-[1.7] last:mb-0">
                           {post.excerpt}
                         </p>
-                      )}
+                      ) : null}
 
-                      {/* Numbered points (keeps your structure) */}
-                      {Array.isArray(post.points) && post.points.length > 0 && (
+                      {Array.isArray(post.sections) && post.sections.length > 0 ? (
+                        <div className="mb-7 flex flex-col gap-8 last:mb-0">
+                          {post.sections.map((section) => (
+                            <section key={section.title}>
+                              <h2 className="font-raleway text-[32px] font-bold leading-tight text-black">
+                                {section.title}
+                              </h2>
+                              <div
+                                className={`mt-5 ${richTextClassName}`}
+                                dangerouslySetInnerHTML={{ __html: section.html }}
+                              />
+                            </section>
+                          ))}
+                        </div>
+                      ) : Array.isArray(post.points) && post.points.length > 0 ? (
                         <ul className="mb-7 flex flex-col gap-7 last:mb-0">
                           {post.points.map((p, i) => (
                             <li key={i}>
@@ -121,12 +140,12 @@ export default function BlogClient({ post }) {
                             </li>
                           ))}
                         </ul>
-                      )}
+                      ) : null}
 
                       {/* Takeaways */}
                       {Array.isArray(post.takeaways) && post.takeaways.length > 0 && (
                         <>
-                          <h2 className="font-raleway text-[32px] font-bold leading-tight text-black">Key Takeaways for Founders</h2>
+                          <h2 className="font-raleway text-[32px] font-bold leading-tight text-black">Key takeaways</h2>
                           <ul className="mb-7 last:mb-0">
                             {post.takeaways.map((t, i) => (
                               <li
@@ -172,41 +191,26 @@ export default function BlogClient({ post }) {
                         </>
                       )}
 
-                      {post.internalLinks?.cta && (
-                        <aside className="mb-7 rounded-[20px] border border-black/10 bg-colorLinenRuffle p-6 lg:p-8">
-                          <p className="font-dmSans text-[16px] leading-[1.7] text-black">
-                            {post.internalLinks.cta}
-                          </p>
-                          <div className="mt-5 flex flex-wrap gap-4">
-                            {post.internalLinks.solution && (
-                              <Link
-                                href={post.internalLinks.solution.href}
-                                className="font-dmSans text-[15px] font-medium text-black hover:text-colorOrangyRed"
-                              >
-                                Explore {post.internalLinks.solution.label}
-                              </Link>
-                            )}
-                            {post.internalLinks.service && (
-                              <Link
-                                href={post.internalLinks.service.href}
-                                className="font-dmSans text-[15px] font-medium text-black hover:text-colorOrangyRed"
-                              >
-                                See the {post.internalLinks.service.label}
-                              </Link>
-                            )}
-                            <Link
-                              href="/contact"
-                              className="font-dmSans text-[15px] font-medium text-black hover:text-colorOrangyRed"
-                            >
-                              Book a free 30-minute call
-                            </Link>
-                          </div>
-                        </aside>
-                      )}
-
                       {/* Closing */}
                       {post.closing && <p className="mb-7 font-dmSans text-[16px] leading-[1.7] last:mb-0">{post.closing}</p>}
                       {post.thanks && <p className="mb-7 font-dmSans text-[16px] leading-[1.7] last:mb-0">{post.thanks}</p>}
+
+                      {post.cta && (
+                        <aside className="my-10 rounded-[20px] bg-colorLinenRuffle p-8">
+                          <h3 className="mb-2 font-raleway text-[22px] font-bold">
+                            {post.cta.heading}
+                          </h3>
+                          <p className="mb-6 font-dmSans text-[15px] text-colorCodGray">
+                            {post.cta.body}
+                          </p>
+                          <Link
+                            href="/contact"
+                            className="button inline-block rounded-[50px] border-2 border-black bg-black px-8 py-4 font-dmSans text-[15px] font-medium text-white transition-all duration-300 hover:border-colorOrangyRed hover:bg-colorOrangyRed"
+                          >
+                            {post.cta.label}
+                          </Link>
+                        </aside>
+                      )}
                     </article>
 
                     {/* Post events */}

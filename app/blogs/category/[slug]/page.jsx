@@ -29,7 +29,7 @@ export function generateMetadata({ params }) {
 }
 
 function formatDate(d) {
-  return new Date(d).toLocaleDateString("en-US", {
+  return new Date(d).toLocaleDateString("en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",

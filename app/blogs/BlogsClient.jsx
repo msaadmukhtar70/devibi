@@ -1,10 +1,11 @@
 'use client';
+
 import { useSearchParams } from 'next/navigation';
 import Image from "next/image";
 import Link from "next/link";
 
 function formatDate(d) {
-  return new Date(d).toLocaleDateString("en-US", {
+  return new Date(d).toLocaleDateString("en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -13,19 +14,17 @@ function formatDate(d) {
 
 export default function BlogsClient({ allBlogs }) {
   const searchParams = useSearchParams();
-  
+
   const q = (searchParams?.get('q') || "").toString().trim().toLowerCase();
   const category = (searchParams?.get('category') || "").toString().trim().toLowerCase();
   const tag = (searchParams?.get('tag') || "").toString().trim().toLowerCase();
   const currentPageParam = parseInt(searchParams?.get('page') || "1", 10);
 
-  // Sort newest first - allBlogs is already the lightweight ALL_BLOGS from lib/blogs.js
   const sorted = [...allBlogs].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
-  // Filter by category/tag/search
-  let list = sorted.filter((p) => {
+  const list = sorted.filter((p) => {
     const inCategory = category ? p.category.toLowerCase() === category : true;
     const hasTag = tag
       ? (p.tags || []).some((t) => t.toLowerCase() === tag)
@@ -36,7 +35,6 @@ export default function BlogsClient({ allBlogs }) {
     return inCategory && hasTag && matchesQuery;
   });
 
-  // Pagination (6 per page)
   const perPage = 6;
   const pageCount = Math.max(1, Math.ceil(list.length / perPage));
   const currentPage = Math.min(
@@ -46,7 +44,6 @@ export default function BlogsClient({ allBlogs }) {
   const start = (currentPage - 1) * perPage;
   const pageItems = list.slice(start, start + perPage);
 
-  // Helper to keep existing filters in pagination links
   const baseQuery = new URLSearchParams();
   if (q) baseQuery.set("q", q);
   if (category) baseQuery.set("category", category);
@@ -64,10 +61,9 @@ export default function BlogsClient({ allBlogs }) {
 
   return (
     <>
-      {/* Blog Post List */}
-      <ul className="grid grid-cols-2 gap-6">
+      <ul className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {pageItems.length === 0 && (
-          <li className="col-span-2 rounded-[10px] bg-white p-10 text-center ring-1 ring-[#EAEDF0]">
+          <li className="liquid-glass rounded-[28px] p-10 text-center xl:col-span-2">
             No posts found.
           </li>
         )}
@@ -75,89 +71,74 @@ export default function BlogsClient({ allBlogs }) {
         {pageItems.map((p) => (
           <li
             key={p.slug}
-            className="jos group overflow-hidden rounded-[10px] bg-white shadow-[0_4px_80px_rgba(0,0,0,0.08)]"
+            className="jos group"
             data-jos_animation="fade-up"
           >
-            <Link href={`/blogs/${p.slug}`} className="block overflow-hidden">
-              <Image
-                src={p.hero?.src || "/assets/img_placeholder/th-1/blog-main-1.jpg"}
-                alt={p.hero?.alt || p.title}
-                width={856}
-                height={540}
-                className="h-auto w-full scale-100 object-cover transition-all duration-300 group-hover:scale-105"
-              />
-            </Link>
-            <div className="border border-[#EAEDF0] p-[30px]">
-              {/* Meta */}
-              <ul className="flex flex-wrap items-center gap-6">
-                <li className="relative font-semibold after:absolute after:left-full after:top-1/2 after:h-[7px] after:w-[7px] after:-translate-y-1/2 after:translate-x-2 after:rounded-full after:bg-colorCodGray last:after:hidden">
+            <article className="liquid-glass h-full overflow-hidden rounded-[28px] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(25,25,25,0.10)]">
+              <Link href={`/blogs/${p.slug}`} className="block overflow-hidden">
+                <Image
+                  src={p.hero?.src || "/assets/img_placeholder/th-1/blog-main-1.jpg"}
+                  alt={p.hero?.alt || p.title}
+                  width={856}
+                  height={540}
+                  className="h-[260px] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </Link>
+
+              <div className="p-6 lg:p-7">
+                <div className="flex flex-wrap items-center gap-3">
                   <Link
-                    href={`/blogs/category/${p.category}`}
-                    className="hover:text-colorOrangyRed"
+                    href={`/blogs?category=${p.category}`}
+                    className="rounded-full border border-black/10 bg-white/78 px-3 py-1.5 font-dmSans text-[11px] font-semibold uppercase tracking-[0.12em] text-black/72 transition-colors hover:text-colorOrangyRed"
                   >
                     {p.categoryLabel || p.category}
                   </Link>
-                </li>
-                <li className="relative font-semibold after:absolute after:left-full after:top-1/2 after:h-[7px] after:w-[7px] after:-translate-y-1/2 after:translate-x-2 after:rounded-full after:bg-colorCodGray last:after:hidden">
-                  <Link
-                    href={`/blogs/${p.slug}`}
-                    className="hover:text-colorOrangyRed"
-                  >
+                  <span className="font-dmSans text-[12px] font-semibold uppercase tracking-[0.12em] text-black/40">
                     {formatDate(p.date)}
-                  </Link>
-                </li>
-              </ul>
+                  </span>
+                </div>
 
-              {/* Title */}
-              <h5 className="mb-3 mt-7 hover:text-colorOrangyRed">
-                <Link href={`/blogs/${p.slug}`}>{p.title}</Link>
-              </h5>
+                <h2 className="mt-5 font-raleway text-[28px] font-bold leading-[1.15] text-black transition-colors group-hover:text-colorOrangyRed">
+                  <Link href={`/blogs/${p.slug}`}>{p.title}</Link>
+                </h2>
 
-              {/* Note: ALL_BLOGS doesn't include excerpt, removed for consistency */}
-            </div>
+                {p.excerpt ? (
+                  <p className="mt-4 font-dmSans text-[16px] leading-[1.7] text-black/72">
+                    {p.excerpt}
+                  </p>
+                ) : null}
+
+                <Link
+                  href={`/blogs/${p.slug}`}
+                  className="mt-6 inline-flex items-center gap-2 font-dmSans text-[15px] font-semibold text-black transition-colors hover:text-colorOrangyRed"
+                >
+                  Read article
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </article>
           </li>
         ))}
       </ul>
-      {/* Blog Post List */}
 
-      {/* Pagination */}
       {pageCount > 1 && (
-        <nav className="jos flex justify-center" data-jos_animation="fade">
-          <ul className="flex gap-x-[15px]">
+        <nav className="jos mt-10 flex justify-center" data-jos_animation="fade">
+          <ul className="flex flex-wrap gap-3">
             <li>
               {prevHref ? (
                 <Link
                   href={prevHref}
-                  className="group relative flex h-[50px] w-[50px] items-center justify-center rounded-full bg-white text-lg font-bold transition-all duration-300 hover:bg-black hover:text-white active:bg-black"
+                  className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-black/10 bg-white/80 font-dmSans text-[14px] font-semibold transition-all hover:bg-black hover:text-white"
                 >
-                  <Image
-                    src="/assets/img_placeholder/th-1/icon-black-cheveron-left.svg"
-                    alt="prev"
-                    width={24}
-                    height={24}
-                    className="group-active: h-6 w-6 opacity-100 group-hover:opacity-0"
-                  />
-                  <Image
-                    src="/assets/img_placeholder/th-1/icon-white-cheveron-left.svg"
-                    alt="prev"
-                    width={24}
-                    height={24}
-                    className="absolute h-6 w-6 opacity-0 group-hover:opacity-100"
-                  />
+                  ←
                 </Link>
               ) : (
-                <span className="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-white opacity-40">
-                  <Image
-                    src="/assets/img_placeholder/th-1/icon-black-cheveron-left.svg"
-                    alt="prev"
-                    width={24}
-                    height={24}
-                  />
+                <span className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-black/10 bg-white/60 font-dmSans text-[14px] font-semibold opacity-40">
+                  ←
                 </span>
               )}
             </li>
 
-            {/* Page numbers (1..pageCount) */}
             {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => {
               const href = createPageUrl(n);
               const isActive = n === currentPage;
@@ -165,8 +146,10 @@ export default function BlogsClient({ allBlogs }) {
                 <li key={n}>
                   <Link
                     href={href}
-                    className={`group flex h-[50px] w-[50px] items-center justify-center rounded-full bg-white text-lg font-bold transition-all duration-300 hover:bg-black hover:text-white ${
-                      isActive ? "active:bg-black active:text-white" : ""
+                    className={`flex h-[46px] min-w-[46px] items-center justify-center rounded-full px-4 font-dmSans text-[14px] font-semibold transition-all ${
+                      isActive
+                        ? "bg-black text-white"
+                        : "border border-black/10 bg-white/80 text-black hover:bg-black hover:text-white"
                     }`}
                   >
                     {n}
@@ -179,38 +162,19 @@ export default function BlogsClient({ allBlogs }) {
               {nextHref ? (
                 <Link
                   href={nextHref}
-                  className="group relative flex h-[50px] w-[50px] items-center justify-center rounded-full bg-white text-lg font-bold transition-all duration-300 hover:bg-black hover:text-white"
+                  className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-black/10 bg-white/80 font-dmSans text-[14px] font-semibold transition-all hover:bg-black hover:text-white"
                 >
-                  <Image
-                    src="/assets/img_placeholder/th-1/icon-black-cheveron-right.svg"
-                    alt="next"
-                    width={24}
-                    height={24}
-                    className="h-6 w-6 opacity-100 group-hover:opacity-0"
-                  />
-                  <Image
-                    src="/assets/img_placeholder/th-1/icon-white-cheveron-right.svg"
-                    alt="next"
-                    width={24}
-                    height={24}
-                    className="absolute h-6 w-6 opacity-0 group-hover:opacity-100"
-                  />
+                  →
                 </Link>
               ) : (
-                <span className="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-white opacity-40">
-                  <Image
-                    src="/assets/img_placeholder/th-1/icon-black-cheveron-right.svg"
-                    alt="next"
-                    width={24}
-                    height={24}
-                  />
+                <span className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-black/10 bg-white/60 font-dmSans text-[14px] font-semibold opacity-40">
+                  →
                 </span>
               )}
             </li>
           </ul>
         </nav>
       )}
-      {/* Pagination */}
     </>
   );
 }

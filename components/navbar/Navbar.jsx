@@ -28,6 +28,8 @@ const ChevronIcon = ({ className = '', open = false }) => (
 
 const mobileTriggerClassName =
   'nav-link-item drop-trigger flex h-[50px] w-full items-center justify-between border-b border-black/10 bg-transparent px-[15px] pr-[18px] text-left lg:h-auto lg:w-auto lg:rounded-full lg:border-0 lg:px-4 lg:py-2.5 lg:pr-4 lg:leading-none';
+const mobileDrawerCtaClassName =
+  'button inline-flex w-full items-center justify-center rounded-[50px] border-2 border-black bg-black px-6 py-4 font-dmSans text-[15px] text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white';
 
 const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
   const pathname = usePathname();
@@ -152,7 +154,7 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
               />
             </svg>
           </button>
-          <div className="current-menu-title">{menuTitle}</div>
+          <div className="current-menu-title">{menuTitle || 'Menu'}</div>
           <button
             type="button"
             onClick={closeAllMenus}
@@ -261,6 +263,17 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
                   </Link>
                 </li>
               ))}
+
+              <li className="border-0 px-5 pb-5 pt-3 lg:hidden">
+                <Link
+                  href="/solutions"
+                  className="inline-flex items-center gap-2 font-dmSans text-[14px] font-semibold text-black transition-colors hover:text-colorOrangyRed"
+                  onClick={closeAllMenus}
+                >
+                  View all solutions
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
             </ul>
           </li>
 
@@ -366,6 +379,17 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
                   </ul>
                 </li>
               ))}
+
+              <li className="border-0 px-5 pb-5 pt-3 lg:hidden">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 font-dmSans text-[14px] font-semibold text-black transition-colors hover:text-colorOrangyRed"
+                  onClick={closeAllMenus}
+                >
+                  View all services
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
             </ul>
           </li>
 
@@ -380,6 +404,16 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
               </Link>
             </li>
           ))}
+
+          <li className="border-0 px-5 pb-10 pt-6 lg:hidden">
+            <Link
+              href="/contact"
+              className={mobileDrawerCtaClassName}
+              onClick={closeAllMenus}
+            >
+              Start a Project
+            </Link>
+          </li>
 
         </ul>
       </nav>

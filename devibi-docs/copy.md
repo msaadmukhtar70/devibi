@@ -9,6 +9,7 @@
 ### Copywriting Tone Rules (apply to ALL copy on the site)
 - British English throughout (realise, colour, organisation, behaviour, programme)
 - No exclamation marks
+- No amm dashes
 - No buzzwords: never use "streamline", "leverage", "innovative", "cutting-edge", "robust", "seamless", "powerful", "best-in-class", "world-class", "game-changing"
 - Active voice — "We build" not "Software is built"
 - Specific over vague — "8–12 weeks" not "quickly"
