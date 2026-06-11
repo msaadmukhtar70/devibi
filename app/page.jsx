@@ -40,11 +40,11 @@ const H3 =
 const BODY = "font-dmSans text-[16px] leading-[1.7] text-colorCodGray";
 const LEAD = "font-dmSans text-[18px] leading-[1.7] text-colorCodGray";
 const PRIMARY_BUTTON =
-  "button inline-flex items-center justify-center rounded-[50px] border-2 border-colorOrangyRed bg-colorOrangyRed px-8 py-4 font-dmSans text-[16px] font-bold text-white shadow-[0_8px_20px_rgba(254,51,10,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(254,51,10,0.35)] after:bg-black hover:border-black hover:text-white";
+  "button clay-btn inline-flex items-center justify-center px-8 py-4 font-dmSans text-[16px] font-bold";
 const SECONDARY_BUTTON =
-  "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-transparent px-8 py-4 font-dmSans text-[16px] font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(25,25,25,0.15)] after:bg-black hover:text-white";
+  "button clay-btn-secondary inline-flex items-center justify-center px-8 py-4 font-dmSans text-[16px] font-bold";
 const SECONDARY_DARK_BUTTON =
-  "button inline-flex items-center justify-center rounded-[50px] border-2 border-white bg-transparent px-8 py-4 font-dmSans text-[16px] font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(255,255,255,0.15)] after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white";
+  "button clay-btn-secondary inline-flex items-center justify-center px-8 py-4 font-dmSans text-[16px] font-bold";
 
 const trustItems = [
   "✓ UK Registered Company",
@@ -61,103 +61,103 @@ const stats = [
 
 const audiences = [
   {
-    title: "For SaaS Founders",
+    title: "SaaS Startups",
     body:
-      "You have an idea or a product that isn't growing fast enough. We help you build, launch and activate — so users don't just sign up, they stick around.",
+      "Custom web applications to help you scale fast. Build, launch, and grow your user base with robust software.",
     href: "/solutions/saas-founders",
-    linkLabel: "Learn more about SaaS development →",
+    linkLabel: "SaaS Development →",
     accent: "01",
   },
   {
-    title: "For Law Firms",
+    title: "Law Firms",
     body:
-      "Client intake still runs on email. Documents still get lost. We build the web apps and AI tools that fix that — without the six-figure price tag.",
+      "Secure client portals and AI tools. Automate intake and document management efficiently.",
     href: "/solutions/law-firms",
-    linkLabel: "Learn more about legal web apps →",
+    linkLabel: "Legal Software →",
     accent: "02",
   },
   {
-    title: "For Estate Agents",
+    title: "Real Estate",
     body:
-      "Off-the-shelf CRMs don't fit how your agency works. We build custom property web apps and mobile apps that do.",
+      "Custom property platforms and CRM integrations built specifically for how your agents work.",
     href: "/solutions/real-estate",
-    linkLabel: "Learn more about property software →",
+    linkLabel: "Property Apps →",
     accent: "03",
   },
   {
-    title: "For Accounting Firms",
+    title: "Accounting",
     body:
-      "Your team spends too many hours on work that software should handle. We build the AI tools and client portals that give that time back.",
+      "Client dashboards and automated reporting tools. Save hours on manual tasks with smart integrations.",
     href: "/solutions/accounting-firms",
-    linkLabel: "Learn more about accounting software →",
+    linkLabel: "Finance Tools →",
     accent: "04",
   },
 ];
 
 const services = [
   {
-    title: "MVP Sprint",
+    title: "Web Development",
     body:
-      "From validated idea to working product in 8–12 weeks. Fixed price. No scope creep.",
-    href: "/services/mvp-sprint",
-  },
-  {
-    title: "Web App Development",
-    body:
-      "Custom web apps built to your exact requirements. Not a template. Not a compromise.",
+      "Custom web applications built from scratch. Fast, secure, and scalable solutions for your business.",
     href: "/services/web-development",
   },
   {
     title: "Mobile App Development",
     body:
-      "iOS and Android apps that work the way your users expect. Native performance, modern design.",
+      "Native iOS and Android apps. Intuitive design, excellent performance, and modern features.",
     href: "/services/mobile-app-development",
   },
   {
-    title: "Practical AI Pilot",
+    title: "Custom Software",
     body:
-      "AI built into your product or workflow in 6–10 weeks. Practical use cases, measurable ROI.",
+      "Tailored internal tools and portals to streamline your operations and improve team efficiency.",
+    href: "/services/mvp-sprint",
+  },
+  {
+    title: "AI Integration",
+    body:
+      "Implement practical AI features into your existing products to automate tasks and add value.",
     href: "/services/practical-ai",
   },
   {
-    title: "Launch Blueprint",
+    title: "Product Strategy",
     body:
-      "Not sure where to start? We'll define your product, validate your assumptions and scope the build — in 7 days.",
+      "We help you define your software roadmap, validate ideas, and plan your next big launch.",
     href: "/services/launch-blueprint",
   },
   {
-    title: "Activation Lift",
+    title: "UI/UX Design",
     body:
-      "Already live but users aren't activating? We diagnose the problem and fix it with data.",
+      "User-centric design that looks great and functions perfectly. Boost engagement and conversions.",
     href: "/services/activation-lift",
   },
 ];
 
 const processSteps = [
   {
-    title: "Step 1 — Discovery",
+    title: "1. Planning",
     body:
-      "We start by understanding your business, your users and what success actually looks like. No assumptions.",
+      "Clear goals, technical architecture, and project milestones defined upfront.",
   },
   {
-    title: "Step 2 — Design",
+    title: "2. UI/UX Design",
     body:
-      "Wireframes, prototypes and a UI your users will understand from day one. Signed off before a line of code is written.",
+      "Creating modern, vibrant, and accessible interfaces tailored to your brand.",
   },
   {
-    title: "Step 3 — Build",
+    title: "3. Development",
     body:
-      "Weekly working demos so you see progress every single week. No disappearing for months.",
+      "Clean, scalable code built using the latest web and mobile frameworks.",
   },
   {
-    title: "Step 4 — Test",
+    title: "4. Testing",
     body:
-      "QA across devices, browsers and edge cases before anything goes near your users.",
+      "Rigorous quality assurance to ensure everything works flawlessly across devices.",
   },
   {
-    title: "Step 5 — Launch",
+    title: "5. Deployment",
     body:
-      "We handle the deployment, monitor the go-live and stay available for the first two weeks post-launch.",
+      "Smooth launch process with ongoing support and monitoring included.",
   },
 ];
 
@@ -168,23 +168,21 @@ export default function Home() {
 
       <main className="main-wrapper relative overflow-hidden">
         <section className="relative overflow-hidden pb-20 pt-28 lg:pb-24 lg:pt-32 xl:pb-32 xl:pt-40">
-          <div className="liquid-orb liquid-orb-orange right-[-60px] top-12 h-[260px] w-[260px] lg:h-[360px] lg:w-[360px]" />
-          <div className="liquid-orb liquid-orb-orange left-[-40px] bottom-12 h-[180px] w-[180px] lg:h-[240px] lg:w-[240px]" />
+          <div className="clay-shape clay-shape-orange right-[-60px] top-12 h-[260px] w-[260px] lg:h-[360px] lg:w-[360px]" />
+          <div className="clay-shape clay-shape-orange left-[-40px] bottom-12 h-[180px] w-[180px] lg:h-[240px] lg:w-[240px]" />
 
           <div className="global-container px-4">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] xl:gap-12">
               <div className="relative z-[1]">
-                <div className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-2 font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/70">
+                <div className="clay-card inline-flex items-center gap-2 rounded-full px-4 py-2 font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/70 font-bold">
                   <span className="h-2 w-2 rounded-full bg-colorOrangyRed" />
-                  UK Web and Mobile App Development Agency
+                  Modern Software Agency
                 </div>
                 <h1 className={`${H1} mt-6 max-w-[12ch] text-black`}>
-                  Web and Mobile Apps Built <span className="text-colorOrangyRed">Properly</span>, Delivered <span className="text-colorOrangyRed">Fast</span>
+                  Custom <span className="text-colorOrangyRed">Software</span> & Mobile <span className="text-colorOrangyRed">Apps</span>
                 </h1>
-                <p className={`${LEAD} mt-6 max-w-3xl text-black/80`}>
-                  We&apos;re a UK-registered web and mobile app development agency. We build
-                  <span className="font-semibold text-black"> AI-powered web apps</span> and <span className="font-semibold text-black">mobile apps</span> for SaaS founders, law firms, estate
-                  agents and accounting firms. <span className="font-semibold text-black">Fixed-price sprints. Weekly demos. No surprises.</span>
+                <p className={`${LEAD} mt-6 max-w-3xl text-black/80 font-medium`}>
+                  We build <span className="font-bold text-black">scalable web apps</span> and <span className="font-bold text-black">native mobile apps</span> for startups and established businesses. Clean code, beautiful design, and fast delivery.
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-4">
@@ -200,7 +198,7 @@ export default function Home() {
                   {trustItems.map((item) => (
                     <li
                       key={item}
-                      className="liquid-glass rounded-[22px] px-5 py-4 font-dmSans text-[15px] font-semibold leading-[1.7] text-black shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)]"
+                      className="clay-card rounded-[22px] px-5 py-4 font-dmSans text-[15px] font-semibold leading-[1.7] text-black shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)]"
                     >
                       {item}
                     </li>
@@ -208,7 +206,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              <div className="liquid-glass rounded-[32px] p-5 lg:p-6">
+              <div className="clay-card rounded-[32px] p-5 lg:p-6">
                 <div className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,rgba(255,255,255,0.92),rgba(255,246,242,0.88))] p-6 ring-1 ring-black/10 lg:p-8">
                   <div className="absolute right-6 top-6 h-24 w-24 rounded-full bg-colorOrangyRed/10 blur-2xl" />
                   <div className="rounded-full bg-white/80 px-4 py-2 font-dmSans text-[13px] uppercase tracking-[0.12em] text-black/70 backdrop-blur-sm">
@@ -262,11 +260,11 @@ export default function Home() {
 
         <section className="pb-16 lg:pb-20">
           <div className="global-container px-4">
-            <div className="liquid-glass rounded-[28px] px-6 py-8 lg:px-10">
+            <div className="clay-card rounded-[28px] px-6 py-8 lg:px-10">
               <p className="text-center font-dmSans text-[16px] leading-[1.7] text-colorCodGray">
                 Trusted by UK businesses and founders
               </p>
-              <div className="liquid-divider mt-6" />
+              <div className="clay-divider mt-6" />
               <div className="mt-8">
                 <BrandSlider />
               </div>
@@ -280,7 +278,7 @@ export default function Home() {
               {stats.map((stat, index) => (
                 <article
                   key={stat.label}
-                  className="jos liquid-glass relative rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md"
+                  className="jos clay-card relative rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md"
                   data-jos_animation="fade-up"
                   data-jos_delay={`${index * 0.1}`}
                 >
@@ -296,15 +294,14 @@ export default function Home() {
         </section>
 
         <section className="relative py-20 lg:py-32" aria-labelledby="who-we-work-with-heading">
-          <div className="liquid-orb liquid-orb-orange right-8 top-10 h-[180px] w-[180px]" />
+          <div className="clay-shape clay-shape-orange right-8 top-10 h-[180px] w-[180px]" />
           <div className="global-container px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="who-we-work-with-heading" className={H2}>
-                Who We <span className="text-colorOrangyRed">Work With</span>
+                Industries We <span className="text-colorOrangyRed">Serve</span>
               </h2>
-              <p className={`${LEAD} mt-4`}>
-                We specialise in four areas. If you&apos;re in one of them, we <span className="font-semibold text-black">already know
-                your problems well.</span>
+              <p className={`${LEAD} mt-4 font-medium`}>
+                We deliver <span className="font-bold text-black">specialized software solutions</span> tailored to the unique needs of these core industries.
               </p>
             </div>
 
@@ -312,7 +309,7 @@ export default function Home() {
               {audiences.map((audience, index) => (
                 <article
                   key={audience.title}
-                  className="jos liquid-glass rounded-[28px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8"
+                  className="jos clay-card rounded-[28px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8"
                   data-jos_animation="fade-up"
                   data-jos_delay={`${index * 0.1}`}
                 >
@@ -337,15 +334,14 @@ export default function Home() {
         </section>
 
         <section className="relative overflow-hidden bg-black py-20 text-white lg:py-32" aria-labelledby="what-we-build-heading">
-          <div className="liquid-orb liquid-orb-orange left-[-60px] top-12 h-[240px] w-[240px]" />
+          <div className="clay-shape clay-shape-orange left-[-60px] top-12 h-[240px] w-[240px]" />
           <div className="global-container px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="what-we-build-heading" className={`${H2} text-white`}>
-                What We <span className="text-colorOrangyRed">Build</span>
+                Our <span className="text-colorOrangyRed">Services</span>
               </h2>
-              <p className="mt-4 font-dmSans text-[18px] leading-[1.7] text-white/78">
-                From initial concept to live product — we cover <span className="font-semibold text-white">every stage</span> of web and
-                mobile app development.
+              <p className="mt-4 font-dmSans text-[18px] leading-[1.7] text-white/78 font-medium">
+                End-to-end development services. From <span className="font-bold text-white">design to deployment</span>, we&apos;ve got you covered.
               </p>
             </div>
 
@@ -353,7 +349,7 @@ export default function Home() {
               {services.map((service, index) => (
                 <article
                   key={service.title}
-                  className="jos liquid-glass-dark rounded-[26px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8"
+                  className="jos clay-card-dark rounded-[26px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8"
                   data-jos_animation="fade-up"
                   data-jos_delay={`${index * 0.1}`}
                 >
@@ -380,7 +376,7 @@ export default function Home() {
           <div className="global-container px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="how-it-works-heading" className={H2}>
-                How It <span className="text-colorOrangyRed">Works</span>
+                Our <span className="text-colorOrangyRed">Process</span>
               </h2>
             </div>
 
@@ -397,7 +393,7 @@ export default function Home() {
                       data-jos_animation="fade-up"
                       data-jos_delay={`${index * 0.1}`}
                     >
-                      <article className="liquid-glass flex h-full flex-col rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8">
+                      <article className="clay-card flex h-full flex-col rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8">
                         <div className="flex items-center justify-between gap-4">
                           <p className="font-raleway text-[30px] font-bold leading-none text-colorOrangyRed">
                             0{stepNumber}
@@ -468,7 +464,7 @@ export default function Home() {
                       data-jos_animation="fade-up"
                       data-jos_delay={`${(index + 3) * 0.1}`}
                     >
-                      <article className="liquid-glass flex h-full flex-col rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8">
+                      <article className="clay-card flex h-full flex-col rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-md lg:p-8">
                         <div className="flex items-center justify-between gap-4">
                           <p className="font-raleway text-[30px] font-bold leading-none text-colorOrangyRed">
                             0{stepNumber}
@@ -508,9 +504,9 @@ export default function Home() {
         </section>
 
         <section className="relative overflow-hidden bg-black py-20 text-white lg:py-32" aria-labelledby="home-cta-heading">
-          <div className="liquid-orb liquid-orb-orange right-[-80px] bottom-0 h-[260px] w-[260px]" />
+          <div className="clay-shape clay-shape-orange right-[-80px] bottom-0 h-[260px] w-[260px]" />
           <div className="global-container px-4">
-            <div className="liquid-glass-dark rounded-[32px] p-8 lg:p-12 xl:p-16">
+            <div className="clay-card-dark rounded-[32px] p-8 lg:p-12 xl:p-16">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
                 <div>
                   <h2 id="home-cta-heading" className={`${H2} text-white`}>
@@ -531,7 +527,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="liquid-glass rounded-[26px] p-4">
+                <div className="clay-card rounded-[26px] p-4">
                   <Image
                     src="/assets/img_placeholder/th-1/about-contact-img.jpg"
                     alt="Devibi team planning a software project together"

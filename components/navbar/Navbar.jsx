@@ -29,7 +29,7 @@ const ChevronIcon = ({ className = '', open = false }) => (
 const mobileTriggerClassName =
   'nav-link-item drop-trigger flex h-[50px] w-full items-center justify-between border-b border-black/10 bg-transparent px-[15px] pr-[18px] text-left lg:h-auto lg:w-auto lg:rounded-full lg:border-0 lg:px-4 lg:py-2.5 lg:pr-4 lg:leading-none';
 const mobileDrawerCtaClassName =
-  'button inline-flex w-full items-center justify-center rounded-[50px] border-2 border-colorOrangyRed bg-colorOrangyRed px-6 py-4 font-dmSans text-[16px] font-bold text-white shadow-[0_8px_20px_rgba(254,51,10,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(254,51,10,0.35)] after:bg-black hover:border-black hover:text-white';
+  'button clay-btn inline-flex w-full items-center justify-center text-[16px] font-bold px-6 py-4';
 
 const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
   const pathname = usePathname();
@@ -186,7 +186,7 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
 
             <ul
               id="solutions-navigation-menu"
-              className={`sub-menu solutions-menu shape-none lg:!min-w-[760px] lg:!p-5 ${
+              className={`sub-menu solutions-menu shape-none clay-card lg:!min-w-[760px] lg:!p-5 ${
                 mobileSubMenu === 'solutions' ? 'active' : ''
               } ${
                 desktopMenu === 'solutions'
@@ -297,7 +297,7 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
 
             <ul
               id="services-navigation-menu"
-              className={`sub-menu megamenu services-menu shape-none ${
+              className={`sub-menu megamenu services-menu shape-none clay-card ${
                 mobileSubMenu === 'services' ? 'active' : ''
               } ${
                 desktopMenu === 'services'
@@ -310,7 +310,7 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
               <li className="hidden border-0 p-0 lg:block">
                 <div className="space-y-5">
                   <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
-                    <div className="rounded-[24px] border border-black/8 bg-[linear-gradient(160deg,rgba(254,51,10,0.12),rgba(255,255,255,0.94))] p-6 shadow-[0_18px_45px_rgba(25,25,25,0.08)]">
+                    <div className="clay-card p-6">
                       <span className="inline-flex items-center rounded-full border border-black/8 bg-white/80 px-3 py-1 font-dmSans text-[11px] font-semibold uppercase tracking-[0.14em] text-black/55">
                         Services
                       </span>
@@ -319,7 +319,7 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
                       </h3>
                     </div>
 
-                    <div className="rounded-[24px] border border-black/8 bg-white/70 p-6 shadow-[0_18px_45px_rgba(25,25,25,0.06)]">
+                    <div className="rounded-[24px] clay-card p-6">
                       <p className="font-dmSans text-[15px] leading-7 text-black/68">
                         Pick the service track that matches your stage, your team and the momentum you want to create.
                       </p>
@@ -330,7 +330,7 @@ const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
                     {servicesMegaNav.map((column, index) => (
                       <div
                         key={column.key}
-                        className="single-dropdown-block services-menu-column rounded-[22px] border border-black/8 bg-white/74 p-5 shadow-[0_14px_36px_rgba(25,25,25,0.06)]"
+                        className="single-dropdown-block services-menu-column rounded-[22px] clay-card p-5"
                       >
                         <div className="inline-flex items-center gap-3">
                           <span className="font-dmSans text-[12px] font-semibold tracking-[0.12em] text-[#FE330A]">
