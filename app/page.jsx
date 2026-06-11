@@ -40,11 +40,11 @@ const H3 =
 const BODY = "font-dmSans text-[16px] leading-[1.7] text-colorCodGray";
 const LEAD = "font-dmSans text-[18px] leading-[1.7] text-colorCodGray";
 const PRIMARY_BUTTON =
-  "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-black px-8 py-4 font-dmSans text-[16px] text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white";
+  "button inline-flex items-center justify-center rounded-[50px] border-2 border-colorOrangyRed bg-colorOrangyRed px-8 py-4 font-dmSans text-[16px] font-bold text-white shadow-[0_8px_20px_rgba(254,51,10,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(254,51,10,0.35)] after:bg-black hover:border-black hover:text-white";
 const SECONDARY_BUTTON =
-  "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-transparent px-8 py-4 font-dmSans text-[16px] text-black after:bg-black hover:text-white";
+  "button inline-flex items-center justify-center rounded-[50px] border-2 border-black bg-transparent px-8 py-4 font-dmSans text-[16px] font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(25,25,25,0.15)] after:bg-black hover:text-white";
 const SECONDARY_DARK_BUTTON =
-  "button inline-flex items-center justify-center rounded-[50px] border-2 border-white bg-transparent px-8 py-4 font-dmSans text-[16px] text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white";
+  "button inline-flex items-center justify-center rounded-[50px] border-2 border-white bg-transparent px-8 py-4 font-dmSans text-[16px] font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(255,255,255,0.15)] after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white";
 
 const trustItems = [
   "✓ UK Registered Company",
@@ -178,13 +178,13 @@ export default function Home() {
                   <span className="h-2 w-2 rounded-full bg-colorOrangyRed" />
                   UK Web and Mobile App Development Agency
                 </div>
-                <h1 className={`${H1} mt-6 max-w-[11ch] text-black`}>
-                  Web and Mobile Apps Built Properly, Delivered Fast
+                <h1 className={`${H1} mt-6 max-w-[12ch] text-black`}>
+                  Web and Mobile Apps Built <span className="text-colorOrangyRed">Properly</span>, Delivered <span className="text-colorOrangyRed">Fast</span>
                 </h1>
                 <p className={`${LEAD} mt-6 max-w-3xl text-black/80`}>
                   We&apos;re a UK-registered web and mobile app development agency. We build
-                  AI-powered web apps and mobile apps for SaaS founders, law firms, estate
-                  agents and accounting firms. Fixed-price sprints. Weekly demos. No surprises.
+                  <span className="font-semibold text-black"> AI-powered web apps</span> and <span className="font-semibold text-black">mobile apps</span> for SaaS founders, law firms, estate
+                  agents and accounting firms. <span className="font-semibold text-black">Fixed-price sprints. Weekly demos. No surprises.</span>
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-4">
@@ -200,7 +200,7 @@ export default function Home() {
                   {trustItems.map((item) => (
                     <li
                       key={item}
-                      className="liquid-glass rounded-[22px] px-5 py-4 font-dmSans text-[15px] leading-[1.7] text-black"
+                      className="liquid-glass rounded-[22px] px-5 py-4 font-dmSans text-[15px] font-semibold leading-[1.7] text-black shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)]"
                     >
                       {item}
                     </li>
@@ -300,11 +300,11 @@ export default function Home() {
           <div className="global-container px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="who-we-work-with-heading" className={H2}>
-                Who We Work With
+                Who We <span className="text-colorOrangyRed">Work With</span>
               </h2>
               <p className={`${LEAD} mt-4`}>
-                We specialise in four areas. If you&apos;re in one of them, we already know
-                your problems well.
+                We specialise in four areas. If you&apos;re in one of them, we <span className="font-semibold text-black">already know
+                your problems well.</span>
               </p>
             </div>
 
@@ -325,9 +325,10 @@ export default function Home() {
                   <p className={`${BODY} mt-5 max-w-[54ch]`}>{audience.body}</p>
                   <Link
                     href={audience.href}
-                    className="mt-8 inline-flex items-center gap-2 font-dmSans text-[15px] font-medium text-black transition-colors hover:text-colorOrangyRed"
+                    className="group mt-8 inline-flex items-center gap-2 font-dmSans text-[15px] font-medium text-black transition-all duration-300 hover:text-colorOrangyRed"
                   >
-                    {audience.linkLabel}
+                    {audience.linkLabel.replace('→', '')}
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </Link>
                 </article>
               ))}
@@ -340,10 +341,10 @@ export default function Home() {
           <div className="global-container px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="what-we-build-heading" className={`${H2} text-white`}>
-                What We Build
+                What We <span className="text-colorOrangyRed">Build</span>
               </h2>
               <p className="mt-4 font-dmSans text-[18px] leading-[1.7] text-white/78">
-                From initial concept to live product — we cover every stage of web and
+                From initial concept to live product — we cover <span className="font-semibold text-white">every stage</span> of web and
                 mobile app development.
               </p>
             </div>
@@ -358,7 +359,7 @@ export default function Home() {
                 >
                   <div className="flex items-start justify-between gap-4">
                     <h3 className={`${H3} text-white`}>
-                      <Link href={service.href} className="transition-colors hover:text-colorOrangyRed">
+                      <Link href={service.href} className="inline-flex items-center gap-2 transition-all duration-300 hover:translate-x-1 hover:text-colorOrangyRed">
                         {service.title}
                       </Link>
                     </h3>
@@ -379,7 +380,7 @@ export default function Home() {
           <div className="global-container px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="how-it-works-heading" className={H2}>
-                How It Works
+                How It <span className="text-colorOrangyRed">Works</span>
               </h2>
             </div>
 

@@ -39,7 +39,7 @@ const Header_01 = () => {
           <div className='flex shrink-0 items-center gap-3 sm:gap-4 lg:gap-6'>
             <Link
               href='/contact'
-              className='button hidden rounded-[50px] border-black bg-black text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white lg:inline-block'
+              className='button hidden rounded-[50px] border-2 border-colorOrangyRed bg-colorOrangyRed text-[16px] font-bold text-white shadow-[0_8px_20px_rgba(254,51,10,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(254,51,10,0.35)] after:bg-black hover:border-black hover:text-white lg:inline-block'
             >
               Start a Project
             </Link>
