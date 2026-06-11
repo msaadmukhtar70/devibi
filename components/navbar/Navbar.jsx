@@ -29,7 +29,7 @@ const ChevronIcon = ({ className = '', open = false }) => (
 const mobileTriggerClassName =
   'nav-link-item drop-trigger flex h-[50px] w-full items-center justify-between border-b border-black/10 bg-transparent px-[15px] pr-[18px] text-left lg:h-auto lg:w-auto lg:rounded-full lg:border-0 lg:px-4 lg:py-2.5 lg:pr-4 lg:leading-none';
 const mobileDrawerCtaClassName =
-  'button inline-flex w-full items-center justify-center rounded-[50px] border-2 border-black bg-black px-6 py-4 font-dmSans text-[15px] text-white after:bg-colorOrangyRed hover:border-colorOrangyRed hover:text-white';
+  'button inline-flex w-full items-center justify-center rounded-[50px] border-2 border-colorOrangyRed bg-colorOrangyRed px-6 py-4 font-dmSans text-[16px] font-bold text-white shadow-[0_8px_20px_rgba(254,51,10,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(254,51,10,0.35)] after:bg-black hover:border-black hover:text-white';
 
 const Navbar = ({ mobileMenu, setMobileMenu, color }) => {
   const pathname = usePathname();
